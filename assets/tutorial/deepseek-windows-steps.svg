@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1180" viewBox="0 0 1600 1180" role="img" aria-labelledby="title desc">
+  <title id="title">Windows 中将 DeepSeek 模型 API 接入 ChatGPT Codex 的四步图示</title>
+  <desc id="desc">依次展示获取 DeepSeek API Key、运行官方 PowerShell 安装器、检查 Codex 配置目录、在 Codex 新建对话验证模型。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f8f0de"/>
+      <stop offset="1" stop-color="#e9efe7"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" x2="1">
+      <stop offset="0" stop-color="#24476c"/>
+      <stop offset="1" stop-color="#2f6f83"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#1c2935" flood-opacity=".12"/>
+    </filter>
+    <style>
+      .cn{font-family:"Microsoft YaHei","Noto Sans SC",sans-serif}
+      .serif{font-family:"STSong","Songti SC","Noto Serif SC",serif}
+      .mono{font-family:"Cascadia Mono","Consolas",monospace}
+      .label{font:700 22px "Microsoft YaHei",sans-serif;fill:#23445a}
+      .body{font:16px "Microsoft YaHei",sans-serif;fill:#4e5d66}
+      .small{font:13px "Microsoft YaHei",sans-serif;fill:#6b767c}
+      .win{fill:#f9fafb;stroke:#cbd4d8;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="1600" height="1180" rx="36" fill="url(#bg)"/>
+  <circle cx="1468" cy="82" r="120" fill="#e4b45a" opacity=".12"/>
+  <circle cx="132" cy="1090" r="160" fill="#7ca39a" opacity=".10"/>
+  <text x="72" y="72" class="serif" font-size="30" font-weight="700" fill="#213343">DeepSeek × Codex · Windows 接入图示</text>
+  <text x="72" y="106" class="body">先备份，再配置；API Key 只留在本机。</text>
+
+  <g filter="url(#shadow)">
+    <rect x="52" y="142" width="730" height="446" rx="24" fill="#fff"/>
+    <circle cx="88" cy="181" r="17" fill="#23476c"/>
+    <text x="88" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">1</text>
+    <text x="118" y="188" class="label">获取 API Key</text>
+    <text x="82" y="226" class="body">打开 DeepSeek 开放平台 → API Keys</text>
+
+    <rect x="82" y="252" width="670" height="296" rx="14" class="win"/>
+    <rect x="82" y="252" width="670" height="46" rx="14" fill="#e8edf0"/>
+    <circle cx="108" cy="275" r="6" fill="#df6c61"/><circle cx="129" cy="275" r="6" fill="#e4b45a"/><circle cx="150" cy="275" r="6" fill="#75a585"/>
+    <rect x="174" y="262" width="540" height="26" rx="13" fill="#fff"/>
+    <text x="194" y="280" class="small" font-size="12">platform.deepseek.com/api_keys</text>
+    <text x="112" y="335" class="label" font-size="19">API Keys</text>
+    <rect x="580" y="310" width="136" height="40" rx="9" fill="#24476c"/>
+    <text x="648" y="335" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">创建新密钥</text>
+    <rect x="112" y="372" width="604" height="56" rx="10" fill="#f1f5f5" stroke="#dbe3e5"/>
+    <text x="132" y="395" class="small">密钥名称</text>
+    <text x="132" y="416" class="body">codex-windows</text>
+    <rect x="112" y="448" width="604" height="64" rx="10" fill="#fff8e8" stroke="#e3c477"/>
+    <text x="132" y="474" font-size="14" font-weight="700" fill="#8b5b15">只复制一次，不要截图或提交到 GitHub</text>
+    <text x="132" y="498" class="mono" font-size="14" fill="#5b4d34">sk-••••••••••••••••••••••••</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="818" y="142" width="730" height="446" rx="24" fill="#fff"/>
+    <circle cx="854" cy="181" r="17" fill="#235c78"/>
+    <text x="854" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">2</text>
+    <text x="884" y="188" class="label">运行官方安装器</text>
+    <text x="848" y="226" class="body">Windows PowerShell · 推荐方式</text>
+
+    <rect x="848" y="252" width="670" height="296" rx="14" fill="#151c24"/>
+    <rect x="848" y="252" width="670" height="44" rx="14" fill="#202b35"/>
+    <text x="868" y="280" font-size="13" fill="#d7e2e8" class="mono">Windows PowerShell</text>
+    <text x="876" y="328" class="mono" font-size="14" fill="#8dd6b5">PS C:\Users\你&gt;</text>
+    <text x="876" y="358" class="mono" font-size="13" fill="#f1f5f7">irm https://cdn.deepseek.com/api-docs/</text>
+    <text x="876" y="380" class="mono" font-size="13" fill="#f1f5f7">codex-deepseek-setup-en.ps1 | iex</text>
+    <rect x="876" y="410" width="600" height="110" rx="10" fill="#202a32" stroke="#3b4d5b"/>
+    <text x="896" y="438" class="mono" font-size="13" fill="#8dd6b5">[1] deepseek-flash</text>
+    <text x="896" y="464" class="mono" font-size="13" fill="#d9e2e6">[2] deepseek-v4-pro</text>
+    <text x="896" y="490" class="mono" font-size="13" fill="#e5b867">[9] restore default</text>
+    <text x="1120" y="464" class="small" font-size="12" fill="#acc1cc">图片输入选 1</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="52" y="626" width="730" height="458" rx="24" fill="#fff"/>
+    <circle cx="88" cy="665" r="17" fill="#4f7968"/>
+    <text x="88" y="671" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">3</text>
+    <text x="118" y="672" class="label">检查配置文件</text>
+    <text x="82" y="710" class="body">Win + R 输入路径，确认两个文件生成</text>
+    <rect x="82" y="738" width="670" height="304" rx="14" class="win"/>
+    <rect x="82" y="738" width="670" height="46" rx="14" fill="#e8edf0"/>
+    <text x="106" y="766" class="small" font-size="13">%USERPROFILE%\.codex</text>
+    <rect x="104" y="806" width="292" height="218" rx="9" fill="#f4f7f7" stroke="#d9e1e4"/>
+    <text x="124" y="838" class="body" font-weight="700">名称</text>
+    <text x="124" y="878" class="small">📁 backup-deepseek</text>
+    <text x="124" y="912" class="small">⚙️ config.toml</text>
+    <text x="124" y="946" class="small">{ }  models.json</text>
+    <rect x="414" y="806" width="316" height="218" rx="9" fill="#18212a"/>
+    <text x="436" y="838" class="mono" font-size="12" fill="#8dd6b5">config.toml</text>
+    <text x="436" y="870" class="mono" font-size="12" fill="#e7edf1">model = "deepseek-flash"</text>
+    <text x="436" y="894" class="mono" font-size="12" fill="#e7edf1">model_provider = "deepseek"</text>
+    <text x="436" y="918" class="mono" font-size="12" fill="#e7edf1">wire_api = "responses"</text>
+    <text x="436" y="942" class="mono" font-size="12" fill="#e5b867">env_key = "DEEPSEEK_API_KEY"</text>
+    <text x="436" y="976" class="small" font-size="12" fill="#b8c8d2">旧配置已备份，可随时恢复</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="818" y="626" width="730" height="458" rx="24" fill="#fff"/>
+    <circle cx="854" cy="665" r="17" fill="#b75645"/>
+    <text x="854" y="671" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">4</text>
+    <text x="884" y="672" class="label">完全退出并重开 Codex</text>
+    <text x="848" y="710" class="body">新对话中选择 DeepSeek，再发送一条测试题</text>
+    <rect x="848" y="738" width="670" height="304" rx="14" class="win"/>
+    <rect x="848" y="738" width="154" height="304" rx="14" fill="#202832"/>
+    <text x="870" y="774" font-size="13" font-weight="700" fill="#fff">AI 应用笔记</text>
+    <rect x="868" y="798" width="114" height="38" rx="9" fill="#3d4a56"/>
+    <text x="880" y="823" font-size="12" fill="#fff">＋ 新建对话</text>
+    <text x="870" y="872" font-size="12" fill="#9baab6">项目</text>
+    <text x="870" y="900" font-size="12" fill="#9baab6">任务</text>
+    <rect x="1022" y="760" width="460" height="50" rx="10" fill="#f4f7f7" stroke="#dce4e7"/>
+    <text x="1044" y="790" font-size="13" fill="#4c5e68">模型：</text>
+    <text x="1102" y="790" font-size="14" font-weight="700" fill="#20384a">DeepSeek-Flash</text>
+    <text x="1440" y="790" font-size="14" fill="#667780">⌄</text>
+    <rect x="1022" y="832" width="460" height="160" rx="12" fill="#eef3f4"/>
+    <circle cx="1052" cy="862" r="12" fill="#24476c"/>
+    <text x="1052" y="867" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">你</text>
+    <text x="1076" y="868" font-size="13" fill="#334953">请回复“DeepSeek 接入成功”并说明当前模型。</text>
+    <rect x="1038" y="904" width="428" height="70" rx="12" fill="#fff" stroke="#d8e1e4"/>
+    <text x="1060" y="932" font-size="13" font-weight="700" fill="#224d66">DeepSeek 接入成功。</text>
+    <text x="1060" y="955" font-size="12" fill="#687a83">当前模型：DeepSeek-Flash</text>
+    <rect x="1022" y="1002" width="460" height="40" rx="10" fill="#edf1f2" stroke="#d8e0e3"/>
+    <text x="1042" y="1028" font-size="12" fill="#89969d">描述任务，或输入 / 选择技能</text>
+  </g>
+  <text x="800" y="1130" text-anchor="middle" class="small" font-size="13">界面为步骤示意，实际按钮与模型名称可能随 Codex / DeepSeek 版本变化。</text>
+</svg>

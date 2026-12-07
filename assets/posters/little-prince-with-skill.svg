@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600" role="img" aria-labelledby="title desc">
+  <title id="title">小王子主题阅读海报</title>
+  <desc id="desc">3:4 竖版童话治愈海报，暖色梦幻插画，包含清晰的标题区域、玫瑰、狐狸与小王子。</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBF5EA"/>
+      <stop offset="0.55" stop-color="#F6EBDD"/>
+      <stop offset="1" stop-color="#F1DFCD"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF1C7"/>
+      <stop offset="0.28" stop-color="#F9DCA4"/>
+      <stop offset="0.57" stop-color="#F2B181"/>
+      <stop offset="0.78" stop-color="#DB8068"/>
+      <stop offset="1" stop-color="#A94E48"/>
+    </linearGradient>
+    <radialGradient id="sunHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFFBE0" stop-opacity="0.98"/>
+      <stop offset="0.58" stop-color="#FFE7A5" stop-opacity="0.82"/>
+      <stop offset="1" stop-color="#FFD378" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sunCore" cx="42%" cy="36%" r="62%">
+      <stop offset="0" stop-color="#FFFBDD"/>
+      <stop offset="0.56" stop-color="#FFE8A9"/>
+      <stop offset="1" stop-color="#F6C56E"/>
+    </radialGradient>
+    <radialGradient id="pageGlow" cx="50%" cy="8%" r="75%">
+      <stop offset="0" stop-color="#FFFDF6" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FFFDF6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="planet" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#C77A54"/>
+      <stop offset="0.48" stop-color="#AA5A49"/>
+      <stop offset="1" stop-color="#7E3D3C"/>
+    </linearGradient>
+    <linearGradient id="scarf" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#D86755"/>
+      <stop offset="1" stop-color="#F0A25F"/>
+    </linearGradient>
+    <linearGradient id="foxTail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D76C45"/>
+      <stop offset="1" stop-color="#A7443E"/>
+    </linearGradient>
+    <linearGradient id="rose" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7C0AE"/>
+      <stop offset="0.55" stop-color="#DD7C77"/>
+      <stop offset="1" stop-color="#A94C54"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="7" r="1.2" fill="#FFF4D2" opacity="0.48"/>
+      <circle cx="22" cy="20" r="0.8" fill="#FFF4D2" opacity="0.34"/>
+    </pattern>
+    <filter id="grain" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="18" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.16"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="blur14">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="blur28">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <clipPath id="stageClip">
+      <rect x="70" y="438" width="1060" height="1082" rx="34"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="1600" rx="0" fill="url(#paper)"/>
+  <rect width="1200" height="500" fill="url(#pageGlow)"/>
+
+  <!-- Clear editorial title zone -->
+  <g fill="#3D2A25" text-anchor="middle">
+    <text x="600" y="118" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="500" letter-spacing="8" fill="#A35D4C">A READING POSTER</text>
+    <line x1="498" x2="550" y1="157" y2="157" stroke="#C99C76" stroke-width="1.5"/>
+    <path d="M600 151 L607 157 L600 163 L593 157 Z" fill="#B97A58"/>
+    <line x1="650" x2="702" y1="157" y2="157" stroke="#C99C76" stroke-width="1.5"/>
+    <text x="600" y="313" font-family="'Noto Serif SC', 'STSong', 'SimSun', serif" font-size="148" font-weight="650" letter-spacing="12">小王子</text>
+    <text x="600" y="376" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="400" letter-spacing="5" fill="#9A6859">LE PETIT PRINCE</text>
+    <text x="600" y="416" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" letter-spacing="8" fill="#79564C">阅 读 海 报</text>
+  </g>
+
+  <!-- Main dreamlike illustration stage -->
+  <rect x="70" y="438" width="1060" height="1082" rx="34" fill="#F7D898"/>
+  <rect x="70" y="438" width="1060" height="1082" rx="34" fill="none" stroke="#E5C5A5" stroke-width="2"/>
+
+  <g clip-path="url(#stageClip)">
+    <rect x="70" y="438" width="1060" height="1082" fill="url(#sky)"/>
+    <circle cx="600" cy="818" r="390" fill="url(#sunHalo)" filter="url(#blur28)"/>
+    <circle cx="600" cy="818" r="251" fill="url(#sunCore)"/>
+    <circle cx="600" cy="818" r="254" fill="none" stroke="#FFF5CF" stroke-width="2" opacity="0.62"/>
+
+    <!-- Celestial orbit and stars -->
+    <g fill="none" stroke="#FFF4CE">
+      <path d="M160 802 C260 640 432 554 600 554 C768 554 940 640 1040 802" stroke-width="1.5" stroke-dasharray="3 12" opacity="0.55"/>
+      <path d="M208 970 C350 850 500 816 642 845 C790 875 900 930 1018 1018" stroke-width="1.2" opacity="0.32"/>
+    </g>
+    <g fill="#FFF7D9">
+      <circle cx="206" cy="665" r="3.2"/>
+      <circle cx="257" cy="580" r="2.2" opacity="0.8"/>
+      <circle cx="343" cy="630" r="2.8" opacity="0.9"/>
+      <circle cx="424" cy="548" r="2.2" opacity="0.7"/>
+      <circle cx="770" cy="570" r="2.5" opacity="0.8"/>
+      <circle cx="877" cy="648" r="3.4" opacity="0.9"/>
+      <circle cx="967" cy="744" r="2.1" opacity="0.7"/>
+      <circle cx="171" cy="894" r="2.6" opacity="0.7"/>
+      <circle cx="1008" cy="890" r="2.8" opacity="0.7"/>
+    </g>
+    <g fill="#FFF2BD" opacity="0.82">
+      <path d="M311 735 l4 10 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z"/>
+      <path d="M918 535 l3 8 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/>
+      <path d="M812 922 l2 6 7 2 -7 2 -2 7 -2 -7 -7 -2 7 -2z"/>
+    </g>
+    <rect x="70" y="438" width="1060" height="1082" fill="url(#dots)" opacity="0.4"/>
+
+    <!-- Rose behind a restrained glass dome -->
+    <path d="M224 1238 C224 1012 249 944 328 930 C411 916 455 986 456 1238" fill="#FFF9E8" fill-opacity="0.08" stroke="#FFF6DD" stroke-width="2.5" stroke-opacity="0.6"/>
+    <ellipse cx="340" cy="1242" rx="121" ry="18" fill="#FFF1C8" opacity="0.13" stroke="#FFF5D6" stroke-width="2"/>
+    <path d="M335 1206 C331 1137 328 1090 335 1037" fill="none" stroke="#65705A" stroke-width="7" stroke-linecap="round"/>
+    <path d="M334 1131 C294 1117 277 1087 265 1068 C303 1075 331 1092 340 1114" fill="#7D8C69"/>
+    <path d="M338 1112 C379 1094 398 1071 411 1048 C374 1059 347 1078 337 1098" fill="#72845F"/>
+    <g fill="url(#rose)" stroke="#9F4B52" stroke-width="2">
+      <path d="M298 1045 C297 1008 322 987 349 1000 C334 1010 326 1022 324 1038 C340 1027 358 1029 368 1042 C347 1048 331 1057 318 1071 C335 1072 348 1080 354 1094 C321 1104 291 1085 287 1061 C284 1054 288 1048 298 1045Z"/>
+      <path d="M317 1002 C320 977 343 967 362 980 C350 987 344 996 341 1008Z"/>
+      <path d="M358 1035 C382 1021 403 1031 409 1051 C393 1053 380 1059 369 1068Z"/>
+    </g>
+    <circle cx="341" cy="1046" r="12" fill="#F7D7B1" opacity="0.85"/>
+    <path d="M300 1118 C318 1111 332 1112 345 1120" fill="none" stroke="#F6E5C6" stroke-width="2" opacity="0.7"/>
+
+    <!-- Planet B-612 at the lower edge -->
+    <path d="M33 1320 C230 1181 393 1204 548 1244 C724 1289 916 1264 1167 1168 L1167 1530 L33 1530 Z" fill="url(#planet)"/>
+    <path d="M33 1320 C230 1181 393 1204 548 1244 C724 1289 916 1264 1167 1168" fill="none" stroke="#E0A46F" stroke-width="4" opacity="0.65"/>
+    <path d="M50 1367 C233 1271 382 1283 544 1318 C704 1352 918 1320 1152 1242" fill="none" stroke="#E9B47C" stroke-width="2" opacity="0.28"/>
+    <path d="M76 1430 C275 1347 445 1350 600 1383 C782 1421 953 1394 1164 1314" fill="none" stroke="#D18A61" stroke-width="2" opacity="0.33"/>
+
+    <!-- The little prince, deliberately small against the sky -->
+    <g>
+      <circle cx="604" cy="1090" r="27" fill="#F1C46E"/>
+      <path d="M578 1095 C579 1071 592 1058 607 1057 C626 1057 638 1070 640 1089 C628 1081 618 1080 608 1082 C596 1084 586 1090 578 1095Z" fill="#E6B34D"/>
+      <circle cx="604" cy="1113" r="21" fill="#EAC1A0"/>
+      <path d="M591 1111 C595 1108 599 1108 603 1111" fill="none" stroke="#5F4138" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M609 1111 C613 1108 617 1108 621 1111" fill="none" stroke="#5F4138" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M597 1120 C601 1124 608 1124 612 1120" fill="none" stroke="#A95B4F" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M584 1137 C592 1127 616 1127 625 1137 L639 1195 C624 1204 589 1204 571 1195 L577 1158 Z" fill="#334643"/>
+      <path d="M584 1140 C568 1150 560 1164 556 1179" fill="none" stroke="#334643" stroke-width="10" stroke-linecap="round"/>
+      <path d="M625 1140 C642 1148 651 1161 657 1175" fill="none" stroke="#334643" stroke-width="10" stroke-linecap="round"/>
+      <path d="M579 1140 C595 1150 614 1150 629 1140" fill="none" stroke="#F2C56D" stroke-width="4"/>
+      <path d="M619 1141 C668 1132 694 1159 746 1148 C768 1144 784 1139 803 1152 C786 1157 776 1165 766 1176 C736 1168 719 1182 691 1183 C659 1184 639 1161 618 1163Z" fill="url(#scarf)"/>
+      <path d="M582 1195 C576 1219 574 1237 567 1254 L645 1254 C637 1233 635 1219 633 1197 Z" fill="#334643"/>
+      <path d="M571 1252 C584 1249 594 1249 606 1252" fill="none" stroke="#F0D5AC" stroke-width="5" stroke-linecap="round"/>
+      <path d="M625 1252 C636 1249 645 1249 652 1252" fill="none" stroke="#F0D5AC" stroke-width="5" stroke-linecap="round"/>
+    </g>
+
+    <!-- The fox, curled and listening -->
+    <g>
+      <path d="M936 1296 C984 1283 1027 1309 1029 1356 C1032 1408 986 1438 932 1424 C899 1416 879 1382 886 1341 C892 1309 909 1297 936 1296Z" fill="url(#foxTail)"/>
+      <path d="M1008 1430 C1030 1423 1049 1409 1060 1390 C1052 1390 1044 1392 1036 1396 C1024 1406 1012 1418 1000 1424Z" fill="#FFF0D4"/>
+      <path d="M878 1333 C862 1306 866 1268 890 1252 C904 1243 918 1244 931 1254 C927 1277 919 1292 906 1302 C897 1310 889 1320 878 1333Z" fill="#B94D3E"/>
+      <path d="M926 1289 C914 1260 924 1237 945 1228 C963 1220 982 1228 990 1248 C976 1257 970 1269 969 1285 C973 1303 988 1316 1008 1320 C1007 1340 995 1354 978 1357 C951 1361 929 1343 928 1317Z" fill="#D76B43"/>
+      <path d="M941 1232 L947 1199 L965 1226Z" fill="#B94D3E"/>
+      <path d="M971 1230 L989 1207 L989 1244Z" fill="#B94D3E"/>
+      <path d="M933 1274 C933 1258 946 1248 962 1251 C980 1254 989 1268 986 1284 C982 1301 966 1312 950 1307 C939 1304 933 1291 933 1274Z" fill="#F4D9BA"/>
+      <path d="M952 1280 C956 1277 960 1277 963 1280" fill="none" stroke="#3F322E" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="983" cy="1273" r="3" fill="#3F322E"/>
+      <path d="M985 1286 C990 1289 995 1288 998 1284" fill="none" stroke="#7A463A" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M928 1317 C943 1326 957 1333 974 1338" fill="none" stroke="#A8433D" stroke-width="7" stroke-linecap="round"/>
+      <path d="M913 1367 C934 1374 953 1372 970 1364" fill="none" stroke="#F1B47D" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+    <!-- Foreground light and grain -->
+    <circle cx="600" cy="1380" r="390" fill="#FFE2A1" opacity="0.08" filter="url(#blur28)"/>
+    <rect x="70" y="438" width="1060" height="1082" fill="#8A4A3D" opacity="0.025"/>
+  </g>
+
+  <!-- Editorial footer -->
+  <g text-anchor="middle">
+    <line x1="472" x2="544" y1="1566" y2="1566" stroke="#CFAB89" stroke-width="1"/>
+    <circle cx="600" cy="1566" r="3" fill="#B46D55"/>
+    <line x1="656" x2="728" y1="1566" y2="1566" stroke="#CFAB89" stroke-width="1"/>
+    <text x="600" y="1577" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="19" letter-spacing="4" fill="#705046">安托万·德·圣-埃克苏佩里</text>
+  </g>
+
+  <rect width="1200" height="1600" filter="url(#grain)" opacity="0.1" style="mix-blend-mode:multiply"/>
+</svg>

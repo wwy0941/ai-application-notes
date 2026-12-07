@@ -1,0 +1,16 @@
+# Local Codex/project skill source and runtime caches
+/.agents/
+/.codex/
+/output/
+/outputs/
+/posters/
+
+# Original working copies already represented in assets/
+/小王子阅读海报.html
+/小王子阅读海报.png
+
+# Browser and tooling artifacts
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

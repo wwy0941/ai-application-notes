@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="一份由真实对话整理的人工智能应用笔记：DeepSeek 接入 Codex、湖北磷石膏生态修复、Skills 安装、小王子阅读海报对比，以及网站部署记录。"
+    />
+    <meta name="theme-color" content="#17283b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="人工智能应用笔记 · 从对话到可复用工作流" />
+    <meta
+      property="og:description"
+      content="五个真实实践：模型接入、研究计划、Skills、海报设计与网站部署。"
+    />
+    <meta property="og:image" content="assets/posters/little-prince-with-skill.webp" />
+    <title>人工智能应用笔记 · 从对话到可复用工作流</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "人工智能应用笔记：从对话到可复用工作流",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "inLanguage": "zh-CN",
+        "about": ["DeepSeek", "OpenAI Codex", "Agent Skills", "磷石膏土壤化", "生态修复"]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到正文</a>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="返回首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2.8l1.5 5.1 5.1 1.5-5.1 1.5-1.5 5.1-1.5-5.1-5.1-1.5 5.1-1.5L12 2.8z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+              <circle cx="18.8" cy="17.6" r="1.5" stroke="currentColor" stroke-width="1.2" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>人工智能应用笔记</strong>
+            <span>AI Application Notebook</span>
+          </span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="打开目录"
+          aria-expanded="false"
+          aria-controls="site-navigation"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+        </button>
+
+        <nav class="header-nav" id="site-navigation" aria-label="主要章节">
+          <a href="#deepseek">01 DeepSeek</a>
+          <a href="#research">02 磷石膏</a>
+          <a href="#skills">03 Skills</a>
+          <a href="#posters">04 海报</a>
+          <a href="#meta">05 部署</a>
+        </nav>
+      </div>
+    </header>
+
+    <div id="top"></div>
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Vol. 01 · 2026.12.07</p>
+        <h1>把对话，沉淀成<br /><em>可复用的方法</em></h1>
+        <p class="hero-lead">
+          五个真实实践：让 DeepSeek 进入 Codex，让研究计划形成证据链，让 Skills
+          变成稳定工作流，也让两版小王子海报的差异变得清楚可见。
+        </p>
+        <div class="hero-meta" aria-label="笔记概览">
+          <span class="hero-pill"><strong>5</strong> 个主题板块</span>
+          <span class="hero-pill"><strong>2</strong> 份研究文件</span>
+          <span class="hero-pill"><strong>2</strong> 版海报对比</span>
+          <span class="hero-pill">Windows 教程</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="planet"></div>
+        <div class="planet-flower"></div>
+      </div>
+    </header>
+
+    <div class="page-shell">
+      <aside class="toc" aria-label="章节目录">
+        <p class="toc-title">Contents</p>
+        <ol>
+          <li><a href="#deepseek"><span class="num">01</span><span>DeepSeek 接入 Codex</span></a></li>
+          <li><a href="#research"><span class="num">02</span><span>湖北磷石膏生态修复</span></a></li>
+          <li><a href="#skills"><span class="num">03</span><span>Skills 下载与应用</span></a></li>
+          <li><a href="#posters"><span class="num">04</span><span>小王子海报双版本</span></a></li>
+          <li><a href="#meta"><span class="num">05</span><span>本次部署对话记录</span></a></li>
+        </ol>
+      </aside>
+
+      <main class="content" id="main-content">
+        <!-- 01 -->
+        <section class="note-section deepseek" id="deepseek">
+          <div class="section-head">
+            <span class="section-number">01</span>
+            <div>
+              <p class="section-kicker">Model access · Windows guide</p>
+              <h2>把 DeepSeek 模型 API 接入 ChatGPT / Codex</h2>
+              <p>
+                这一节补写 DeepSeek 对话：用官方安装器或手动配置，让 Codex
+                使用 DeepSeek 的 Responses API。桌面端、Codex CLI 与 VS Code
+                扩展读取同一份本机配置。
+              </p>
+            </div>
+          </div>
+
+          <aside class="callout warm">
+            <strong>术语校准：你消息中的“KPI”应对应“API”。</strong>
+            <p>
+              这里连接的是 DeepSeek 模型接口（API）。KPI
+              通常指绩效指标；若要接入一个 KPI 数据看板，还需要另做数据库/接口读取或
+              MCP 集成，它不是模型提供商协议。
+            </p>
+          </aside>
+
+          <div class="route-grid">
+            <article class="route-card recommended">
+              <span class="tag">推荐</span>
+              <h3>官方一键安装器</h3>
+              <p>
+                自动备份旧配置、写入模型目录、更新 <code>config.toml</code>
+                并做语法检查。适合第一次配置。
+              </p>
+            </article>
+            <article class="route-card">
+              <span class="tag">可控</span>
+              <h3>手动配置</h3>
+              <p>
+                适合需要审计每一项配置、用 Windows 环境变量保存密钥，或团队统一部署的场景。
+              </p>
+            </article>
+          </div>
+
+          <figure class="figure">
+            <div class="figure-frame">
+              <img
+                src="assets/tutorial/deepseek-windows-steps.svg"
+                alt="DeepSeek 接入 Codex 的 Windows 四步图示：获取 API Key、运行安装器、检查配置、新对话验证"
+                width="1600"
+                height="1180"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>四步总览。界面为示意图，实际按钮文字可能随版本变化。</figcaption>
+          </figure>
+
+          <h3 class="subhead">开始前的 Windows 检查</h3>
+          <ul class="check-list">
+            <li>已安装 ChatGPT 桌面端或 Codex CLI，并至少启动过一次，使 <code>%USERPROFILE%\.codex</code> 目录存在。</li>
+            <li>在 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">DeepSeek 开放平台 API Keys</a> 创建密钥；密钥通常以 <code>sk-</code> 开头。</li>
+            <li>暂时关闭或记录现有 <code>config.toml</code> 的模型配置；官方脚本会自动备份，但自己保留一份副本更稳妥。</li>
+            <li>不要在截图、聊天、网页源码或 GitHub 仓库中粘贴真实密钥。</li>
+          </ul>
+
+          <h3 class="subhead">步骤 1 · 创建 API Key</h3>
+          <div class="steps">
+            <article class="step">
+              <div>
+                <h3>登录开放平台并创建新密钥</h3>
+                <p>
+                  打开 API Keys 页面，创建名称如 <code>codex-windows</code>
+                  的密钥。密钥通常只完整显示一次，请保存到可信的密码管理器；不要保存在浏览器书签或笔记正文里。
+                </p>
+              </div>
+            </article>
+            <article class="step">
+              <div>
+                <h3>确认账户状态与模型名称</h3>
+                <p>
+                  当前官方文档列出的常用模型名为
+                  <code>deepseek-flash</code> 与 <code>deepseek-v4-pro</code>。
+                  <code>deepseek-flash</code> 支持图片输入；模型能力与价格以开放平台实时页面为准。
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="subhead">步骤 2 · 运行官方一键安装器</h3>
+          <p>
+            打开开始菜单，搜索 <strong>PowerShell</strong>，选择“Windows
+            PowerShell”并运行以下命令。安装器会先备份已有配置，再让你选择模型。
+          </p>
+          <div class="code-block">
+            <div class="code-head">
+              <span>Windows PowerShell</span>
+              <button class="copy-button" type="button" data-copy="deepseek-install">复制</button>
+            </div>
+            <pre><code id="deepseek-install">irm https://cdn.deepseek.com/api-docs/codex-deepseek-setup-en.ps1 | iex</code></pre>
+          </div>
+          <div class="callout">
+            <p>
+              菜单中 <strong>1</strong> 选择 <code>deepseek-flash</code>，<strong>2</strong>
+              选择 <code>deepseek-v4-pro</code>，<strong>9</strong>
+              恢复安装前配置。首次运行会要求输入 API Key。
+            </p>
+          </div>
+          <details class="detail">
+            <summary>脚本会改动哪些文件？</summary>
+            <div class="detail-content">
+              <ul class="bullets">
+                <li><code>%USERPROFILE%\.codex\config.toml</code>：设置默认模型、提供方、认证方式与联网能力。</li>
+                <li><code>%USERPROFILE%\.codex\models.json</code>：声明 DeepSeek 的上下文窗口、图片输入能力和推理档位。</li>
+                <li><code>%USERPROFILE%\.codex\backup-deepseek\</code>：保存安装前配置，便于用菜单项 9 恢复。</li>
+              </ul>
+            </div>
+          </details>
+
+          <h3 class="subhead">步骤 3 · 检查或手动配置</h3>
+          <p>
+            推荐先用一键安装器生成 <code>models.json</code>。若希望进一步审计配置，可按
+            <kbd>Win + R</kbd>，输入 <code>%USERPROFILE%\.codex</code>，确认
+            <code>config.toml</code>、<code>models.json</code> 和备份目录均已出现。
+          </p>
+          <div class="tree" aria-label="Windows Codex 配置目录结构">
+%USERPROFILE%\.codex\
+├─ config.toml          ← 模型提供方与默认模型
+├─ models.json          ← DeepSeek 模型能力目录
+└─ backup-deepseek\
+   ├─ config.toml
+   └─ manifest.txt
+          </div>
+
+          <details class="detail">
+            <summary>手动配置参考：使用环境变量保存密钥</summary>
+            <div class="detail-content">
+              <p>
+                先在当前用户的 Windows 环境中设置密钥。把下面的占位符替换成真实值；不要把带真实值的命令发到聊天里。
+              </p>
+              <div class="code-block">
+                <div class="code-head">
+                  <span>PowerShell · 用户级环境变量</span>
+                  <button class="copy-button" type="button" data-copy="deepseek-env">复制</button>
+                </div>
+                <pre><code id="deepseek-env">[Environment]::SetEnvironmentVariable(
+  "DEEPSEEK_API_KEY",
+  "sk-替换成你的密钥",
+  "User"
+)</code></pre>
+              </div>
+              <p>
+                然后编辑 <code>config.toml</code>。下列内容是“审计用示例”，并非替代官方模型目录；若使用一键脚本，请保留脚本生成的
+                <code>models.json</code>。
+              </p>
+              <div class="code-block">
+                <div class="code-head">
+                  <span>config.toml · 安全示例</span>
+                  <button class="copy-button" type="button" data-copy="deepseek-config">复制</button>
+                </div>
+                <pre><code id="deepseek-config">model = "deepseek-flash"
+model_provider = "deepseek"
+preferred_auth_method = "apikey"
+forced_login_method = "api"
+model_reasoning_effort = "high"
+model_catalog_json = "C:/Users/&lt;你的用户名&gt;/.codex/models.json"
+
+[features]
+standalone_web_search = true
+
+[model_providers.deepseek]
+name = "DeepSeek"
+base_url = "https://api.deepseek.com/"
+wire_api = "responses"
+env_key = "DEEPSEEK_API_KEY"
+supports_standalone_web_search = true
+
+[desktop]
+enabled-reasoning-efforts = ["low", "medium", "high", "xhigh", "ultra", "max"]</code></pre>
+              </div>
+              <p>
+                Codex 的自定义提供商支持 <code>env_key</code>；它比把密钥直接写进
+                <code>experimental_bearer_token</code> 更适合个人使用。任何版本或字段差异以官方配置文档为准。
+              </p>
+            </div>
+          </details>
+
+          <h3 class="subhead">步骤 4 · 完全退出并重开 Codex</h3>
+          <div class="steps">
+            <article class="step">
+              <div>
+                <h3>从托盘彻底退出</h3>
+                <p>
+                  仅关闭窗口可能不会重新加载配置。右键任务栏托盘中的 Codex/ChatGPT
+                  图标，选择退出，然后重新打开。
+                </p>
+              </div>
+            </article>
+            <article class="step">
+              <div>
+                <h3>新建对话并验证模型</h3>
+                <p>
+                  模型选择器可能显示“自定义”或“DeepSeek-Flash”。新建对话后发送：
+                  <strong>“请回复‘DeepSeek 接入成功’，并说明当前模型名。”</strong>
+                </p>
+              </div>
+            </article>
+            <article class="step">
+              <div>
+                <h3>再测一次图片能力</h3>
+                <p>
+                  如果使用 <code>deepseek-flash</code>，新对话中上传一张无隐私图片，要求描述标题与颜色；以此确认图片输入链路。
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="subhead">常见问题</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>现象</th>
+                  <th>优先检查</th>
+                  <th>处理</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>模型仍显示官方 ChatGPT 模型</td>
+                  <td>配置是否被旧配置覆盖；是否只关了窗口</td>
+                  <td>检查顶层 <code>model</code> 与 <code>model_provider</code>，从托盘彻底退出后重开。</td>
+                </tr>
+                <tr>
+                  <td>提示 Unknown model / fallback metadata</td>
+                  <td><code>models.json</code> 是否存在且路径可读</td>
+                  <td>重新运行一键安装器；检查 <code>model_catalog_json</code> 是否为绝对路径。</td>
+                </tr>
+                <tr>
+                  <td>401 / 403</td>
+                  <td>密钥是否完整、是否被环境变量读入、账户是否有额度</td>
+                  <td>新建密钥，完全重启 Codex；不要在聊天中排查可见密钥正文。</td>
+                </tr>
+                <tr>
+                  <td>400 参数错误</td>
+                  <td>是否误用 Chat Completions 地址或残留不兼容参数</td>
+                  <td>使用 <code>base_url = "https://api.deepseek.com/"</code> 与 <code>wire_api = "responses"</code>。</td>
+                </tr>
+                <tr>
+                  <td>历史对话“消失”</td>
+                  <td>Codex 按登录/认证方式分组保存会话</td>
+                  <td>切回原配置后会重新显示原组会话；切换后需要重启客户端。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="callout danger">
+            <strong>密钥安全底线</strong>
+            <p>
+              本笔记不展示任何真实密钥。若密钥曾出现在截图、公开日志或不信任的聊天中，请立即在 DeepSeek
+              开放平台撤销并重新创建。
+            </p>
+          </aside>
+
+          <h3 class="subhead">官方资料</h3>
+          <div class="source-grid">
+            <a class="source-card" href="https://api-docs.deepseek.com/zh-cn/quick_start/agent_integrations/codex/" target="_blank" rel="noopener noreferrer">
+              <strong>DeepSeek 官方：接入 Codex</strong>
+              <span>Windows 一键脚本、手动配置、模型切换与历史会话说明</span>
+            </a>
+            <a class="source-card" href="https://api-docs.deepseek.com/zh-cn/quick_start/your_first_api_call.md" target="_blank" rel="noopener noreferrer">
+              <strong>DeepSeek 官方：首次调用 API</strong>
+              <span>Base URL、模型名与 OpenAI 兼容调用方式</span>
+            </a>
+            <a class="source-card" href="https://api-docs.deepseek.com/zh-cn/api/create-response/" target="_blank" rel="noopener noreferrer">
+              <strong>DeepSeek 官方：Responses API</strong>
+              <span>Codex 所使用协议的参数兼容与无状态说明</span>
+            </a>
+            <a class="source-card" href="https://developers.openai.com/codex/config-advanced" target="_blank" rel="noopener noreferrer">
+              <strong>OpenAI Codex：高级配置</strong>
+              <span>自定义模型提供商、环境变量认证和配置层级</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 02 -->
+        <section class="note-section research" id="research">
+          <div class="section-head">
+            <span class="section-number">02</span>
+            <div>
+              <p class="section-kicker">Research plan · Hubei phosphogypsum</p>
+              <h2>湖北磷石膏人工土壤生态修复计划</h2>
+              <p>
+                把“制定计划”对话里的原始提示词、两份答案文件、配方梯度、实验路线和参考来源整理成一份可继续研读的研究笔记。
+              </p>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <p>
+              我是一名研究生，研究方向是磷石膏土壤化，若要以中国湖北省这个五大磷矿富集地之一为研究对象，在当地就地进行矿区生态修复，以磷石膏或尾矿作为原料之一，就地取材，以低成本创制合适的人工土壤，再以当地比较适宜的作物或植物进行试验，要以哪些东西当地的辅料作为人工土壤的配料，配比梯度该怎样设置，能是人工土壤与正常自然土壤一样具有丰富的微生物种群丰富度，能适宜植物生长且降低重金属毒性等危害，请帮我查阅相关权威文献，并生成一份符合当地情况的生态修复项目或实验计划。
+            </p>
+          </div>
+
+          <div class="metric-grid">
+            <div class="metric"><strong>5%–15%</strong><span>宜昌首轮预处理磷石膏候选区间</span></div>
+            <div class="metric"><strong>5 级</strong><span>材料筛查、盆栽、淋溶柱、现场小区、示范</span></div>
+            <div class="metric"><strong>36 个月</strong><span>计划周期，其中现场连续监测 24 个月</span></div>
+            <div class="metric"><strong>2 份</strong><span>宜昌主方案 + 武穴专项参考文件</span></div>
+          </div>
+
+          <aside class="callout">
+            <strong>结论先行：</strong>
+            建议以 <strong>5%–15% 预处理磷石膏、40%–60% 当地白云石型磷尾矿、20%–25%
+            表土/剥离土、约 15% 腐熟有机物料</strong>作为首批候选区间。所有比例都必须先通过浸出毒性、盐分、植物毒害与淋溶筛查。
+          </aside>
+
+          <h3 class="subhead">“像自然土壤一样”怎样变成可验收目标</h3>
+          <p class="lead">
+            没有一组固定质量百分比能保证人工基质自动拥有与自然土壤相同的微生物群落。方案把目标改为“向当地自然参照土壤逐步收敛”，并同时考察数量、活性与功能。
+          </p>
+          <div class="decision-grid">
+            <article class="decision">
+              <b>12 months</b>
+              <p>微生物丰富度指标达到当地自然参照土壤的 70% 以上。</p>
+            </article>
+            <article class="decision">
+              <b>24 months</b>
+              <p>丰富度指标达到 85% 以上，并出现稳定的功能恢复趋势。</p>
+            </article>
+            <article class="decision">
+              <b>36 months</b>
+              <p>与自然参照无显著差异作为探索性终点；仍需至少 5 年示范期后监测。</p>
+            </article>
+          </div>
+          <p class="sources-note">
+            这些是项目门槛，不是普遍法定标准。必须同时报告细菌/真菌 Shannon、Chao1、qPCR、生物量碳、酶活与碳氮磷功能基因。
+          </p>
+
+          <h3 class="subhead">两个区域方案不能混为一谈</h3>
+          <div class="research-split">
+            <article class="research-panel">
+              <h3>宜昌版：磷尾矿型矿物骨架</h3>
+              <p>
+                宜昌磷尾矿以白云石为主要脉石矿物，可承担矿物骨架与酸中和；主方案定位在远安—夷陵—兴山磷矿带。
+              </p>
+              <p><strong>主线：</strong>预处理磷石膏 + 白云石型磷尾矿 + 当地表土/剥离土 + 腐熟堆肥/秸秆。</p>
+              <p><strong>注意：</strong>宜昌属湿润山区，暴雨淋溶、P/F 释放、重金属有效态与边坡稳定性必须同步监测。</p>
+            </article>
+            <article class="research-panel">
+              <h3>武穴版：白云岩废石替代磷尾矿</h3>
+              <p>
+                武穴大宗磷矿石主要来自外地，不宜默认“本地磷尾矿充足”。本地方案改为白云岩/石灰岩矿渣与红黄壤心土。
+              </p>
+              <p><strong>主线：</strong>5%–10% 预处理磷石膏 + 本地白云岩细料 + 心土 + 粪肥/秸秆。</p>
+              <p><strong>注意：</strong>降雨集中、地下水偏浅，推荐抬高植生床；山桐子应在基质老化 6–12 个月后定植。</p>
+            </article>
+          </div>
+
+          <h3 class="subhead">总配方框架</h3>
+          <div class="formula" aria-label="人工土壤配方框架">
+            <b>矿物相 60%</b><span>+</span><b>当地土壤 20%–35%</b><span>+</span><b>有机相 5%–20%</b>
+          </div>
+          <p>
+            所有比例按 105℃ 烘干基质量计算。矿物相由磷石膏与磷尾矿/白云岩废石构成；石灰或白云石粉按酸中和曲线外加，不预先计入 100% 配料表。
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">宜昌与武穴的首轮候选配方</caption>
+              <thead>
+                <tr>
+                  <th>区域 / 处理</th>
+                  <th>磷石膏</th>
+                  <th>矿物骨架</th>
+                  <th>当地土壤</th>
+                  <th>堆肥</th>
+                  <th>秸秆</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>宜昌 P5</td><td>5%</td><td>磷尾矿 55%</td><td>25%</td><td>12%</td><td>3%</td></tr>
+                <tr><td>宜昌 P10</td><td>10%</td><td>磷尾矿 50%</td><td>25%</td><td>12%</td><td>3%</td></tr>
+                <tr><td>宜昌 P15</td><td>15%</td><td>磷尾矿 45%</td><td>25%</td><td>12%</td><td>3%</td></tr>
+                <tr><td>武穴 W5</td><td>5%</td><td>白云岩细料 55%</td><td>25%</td><td>12%</td><td>3%</td></tr>
+                <tr><td>武穴 W10</td><td>10%</td><td>白云岩细料 50%</td><td>25%</td><td>12%</td><td>3%</td></tr>
+                <tr><td>武穴 W15</td><td>15%</td><td>白云岩细料 45%</td><td>25%</td><td>12%</td><td>3%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout warm">
+            <strong>20% 磷石膏先停在盆栽与淋溶柱。</strong>
+            首轮现场只推进 P5/P10/P15 或 W5/W10/W15；20% 处理必须有完整的盐分、P/F 淋出、植物组织金属和微生物证据后才考虑放大。
+          </div>
+
+          <h3 class="subhead">五级递进实验路线</h3>
+          <div class="research-figure">
+            <img
+              src="assets/research/technical-route.png"
+              alt="湖北磷石膏人工土壤生态修复技术路线与阶段决策门槛图"
+              width="1200"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption>研究文件中的技术路线图：材料筛查 → 盆栽 → 淋溶柱 → 现场小区 → 示范放大。</figcaption>
+          </div>
+
+          <div class="steps">
+            <article class="step">
+              <div>
+                <h3>材料本底与预处理</h3>
+                <p>
+                  逐批检测矿物组成、pH、EC、水溶性 P/F、重金属、浸出毒性与放射性；比较水洗、石灰/白云石中和、共堆肥、水洗+轻度中和。
+                </p>
+              </div>
+            </article>
+            <article class="step">
+              <div>
+                <h3>盆栽与生物毒害筛查</h3>
+                <p>
+                  设置 15 个处理、4 个重复；狗牙根判断建植，生菜/苋菜作毒害生物测定但不进入食物链。第 90 天测生物量、组织金属与微生物。
+                </p>
+              </div>
+            </article>
+            <article class="step">
+              <div>
+                <h3>淋溶柱与污染物迁移</h3>
+                <p>
+                  以 10–20 个孔隙体积模拟至少一个雨季，测淋出液 pH、EC、TP、F⁻、SO₄²⁻、COD、金属与 DOC，并做 BCR 形态变化。
+                </p>
+              </div>
+            </article>
+            <article class="step">
+              <div>
+                <h3>现场随机区组</h3>
+                <p>
+                  4 个区组、5 个处理，每小区 4m × 5m；未改良废渣、F5/F10/F15 与常规修复对照并列，自然参照土壤单设固定样地。
+                </p>
+              </div>
+            </article>
+            <article class="step">
+              <div>
+                <h3>24 个月监测与示范放大</h3>
+                <p>
+                  连续两个完整生长季满足安全、植物和淋溶门槛后，才从 500–1000m² 小区扩大到
+                  0.2–0.5 公顷示范，并保留未扰动对照。
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="subhead">植物与微生物配置</h3>
+          <div class="research-split">
+            <article class="research-panel">
+              <h3>先覆盖，再形成群落</h3>
+              <p>
+                0–6 月：狗牙根、黑麦草；3–12 月：紫云英、苕子。6–18 月加入芒、胡枝子、马棘、盐肤木；18–36 月再引入杜鹃、短柄枹栎、樟树等乡土木本。
+              </p>
+              <p>苎麻只作为完成安全验证后的非食用纤维作物，不用于反推高掺量配方。</p>
+            </article>
+            <article class="research-panel">
+              <h3>测序不是唯一证据</h3>
+              <p>
+                16S rRNA 用于细菌，ITS 用于真菌；同时做 qPCR 绝对丰度。再补 MBC、呼吸、脲酶、蔗糖酶、磷酸酶和过氧化氢酶。
+              </p>
+              <p>功能基因可包括 nifH、amoA、nirK/nirS 与 phoD；结果要和自然参照比较，而不是只报相对丰度。</p>
+            </article>
+          </div>
+
+          <h3 class="subhead">安全放行必须同时看四类证据</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>证据</th>
+                  <th>建议门槛</th>
+                  <th>停止/回退信号</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>材料与浸出</td>
+                  <td>连续 3 批稳定；HJ 557 浸出与目标用地风险筛查达标</td>
+                  <td>Cd/Pb/As/Hg、F、P 或放射性异常</td>
+                </tr>
+                <tr>
+                  <td>基质理化</td>
+                  <td>pH 约 6.0–7.5；EC 不高于 2.0 dS/m；容重 1.0–1.4 g/cm³</td>
+                  <td>盐分升高、板结、过度碱化</td>
+                </tr>
+                <tr>
+                  <td>植物与金属</td>
+                  <td>发芽率/存活率 ≥80%；干重不低于常规对照 70%；有效态不升高</td>
+                  <td>叶片毒害或组织金属累积上升</td>
+                </tr>
+                <tr>
+                  <td>微生物与淋溶</td>
+                  <td>12 月达自然参照 70%、24 月达 85%；下游水体不显著升高</td>
+                  <td>多样性低于门槛且无上升趋势，或暴雨后脉冲释放</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout danger">
+            <strong>总量达标 ≠ 农产品安全。</strong>
+            2026 年高掺量磷石膏盆栽研究发现，土壤潜在有毒元素虽未超标，苋菜地上部
+            Cu、Zn、Cr 仍可能超过食品限量。因此有效态、孔隙水、植物组织和淋出液必须同步监测，首轮不种植食用作物。
+          </div>
+
+          <h3 class="subhead">后续两条追加提示词</h3>
+          <details class="detail">
+            <summary>武穴专项：从“宜昌”切换到本地材料</summary>
+            <div class="detail-content">
+              <p>
+                “我的研究地点改为武穴市，配方用到的材料哪些最好选当地的，武穴还有哪些辅料，植物的分布是否也应该选择当地合适的植物，武穴已经有种植山桐子了，能再给一份参考吗？”
+              </p>
+              <p>
+                答案把矿物骨架从“宜昌磷尾矿”改为“武穴白云岩/石灰岩废石”，并建议先种草、抬高植生床、基质老化 6–12
+                个月后再定植山桐子。果实和油品的安全检测独立于树木成活。
+              </p>
+            </div>
+          </details>
+          <details class="detail">
+            <summary>每月文献追踪：高质量论文与山桐子证据</summary>
+            <div class="detail-content">
+              <p>
+                每月重点追踪磷石膏土壤化、污染物迁移、微生物恢复与山桐子。优先 JCR Q1、中科院 1
+                区、Top 期刊；直接相关的 Q2 研究可作为例外，低质量结果不凑数。
+              </p>
+              <p>
+                2026 年 12 月更新提示：P 与 F 必须分开监测；细菌与真菌多样性要分别报告；目前没有“山桐子直接定植于磷石膏人工土壤”的高质量直接证据。
+              </p>
+            </div>
+          </details>
+
+          <h3 class="subhead">下载原始答案文件</h3>
+          <div class="download-grid">
+            <a class="download-card" href="assets/downloads/宜昌磷矿-人工土壤生态修复实验计划.docx" download>
+              <span class="file-icon">DOCX</span>
+              <span><strong>湖北宜昌磷矿区磷石膏与磷尾矿人工土壤生态修复实验计划</strong><span>15 页主方案 · 完整配比、指标与 22 项来源</span></span>
+            </a>
+            <a class="download-card" href="assets/downloads/武穴磷石膏-山桐子修复实验参考.docx" download>
+              <span class="file-icon">DOCX</span>
+              <span><strong>湖北武穴磷石膏人工土壤与山桐子生态修复实验参考</strong><span>武穴材料替代、山桐子定植与专项监测</span></span>
+            </a>
+          </div>
+
+          <h3 class="subhead">官方资料与核心文献</h3>
+          <details class="detail" open>
+            <summary>政策、标准与地方官方资料</summary>
+            <div class="detail-content">
+              <ul class="bullets">
+                <li><a href="https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/gthw/gtfwwrkzbz/202506/W020250610357238541210.pdf" target="_blank" rel="noopener noreferrer">生态环境部 · HJ 1415—2025 磷石膏利用和无害化贮存污染控制技术规范</a></li>
+                <li><a href="https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/trhj/201807/t20180703_446029.shtml" target="_blank" rel="noopener noreferrer">生态环境部 · GB 15618—2018 农用地土壤污染风险管控标准</a></li>
+                <li><a href="https://std.samr.gov.cn/gb/search/gbDetailedCNF?id=B7A9FA1FFC376818E05397BE0A0AB4AC" target="_blank" rel="noopener noreferrer">全国标准平台 · GB 18599—2020 一般工业固体废物贮存和填埋污染控制标准</a></li>
+                <li><a href="https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/hxxhj/fsxhjbz/202003/t20200306_767670.shtml" target="_blank" rel="noopener noreferrer">生态环境部 · HJ 1114—2020 伴生放射性物料贮存及固体废物填埋辐射环境保护技术规范</a></li>
+                <li><a href="https://fgw.hubei.gov.cn/fgjj/ztzl/zl/2023/qyxdfzzl/sddsqjs_1/202408/t20240823_5313924.shtml" target="_blank" rel="noopener noreferrer">湖北省发改委 · 宜昌磷矿资源与绿色矿山公开信息</a></li>
+                <li><a href="https://www.yiling.gov.cn/content-4461-326899-1.html" target="_blank" rel="noopener noreferrer">夷陵区人民政府 · 土地与土壤类型</a></li>
+                <li><a href="http://www.xingshan.gov.cn/content-912-61845-1.html" target="_blank" rel="noopener noreferrer">兴山县人民政府 · 树崆坪磷矿生态修复案例</a></li>
+                <li><a href="http://www.yichang.gov.cn/html/About_Yichang/2018/0303/358236.html" target="_blank" rel="noopener noreferrer">宜昌市人民政府 · 自然环境与气候概况</a></li>
+                <li><a href="https://www.wuxue.gov.cn/content/article/11309390" target="_blank" rel="noopener noreferrer">武穴市人民政府 · 自然地理</a></li>
+                <li><a href="http://www.wuxue.gov.cn/zjwx/zyts/11309399.html" target="_blank" rel="noopener noreferrer">武穴市人民政府 · 植物与矿产资源特色</a></li>
+                <li><a href="https://www.wuxue.gov.cn/zwgk/public/6636607/1795051.html" target="_blank" rel="noopener noreferrer">武穴市政府 · 磷石膏无害化处理与再生土壤项目建议答复</a></li>
+                <li><a href="https://www.wuxue.gov.cn/zwgk/grassroots/6636855/1661327.html" target="_blank" rel="noopener noreferrer">武穴市自然资源和规划局 · 废弃矿山生态修复示范工程批复</a></li>
+                <li><a href="https://news.hubeidaily.net/pc/c_5882356.html" target="_blank" rel="noopener noreferrer">湖北日报 · 武穴山桐子、再生土壤与企业合作报道</a></li>
+                <li><a href="https://www.hgdaily.com.cn/w/3/ciye/4O1181O226774O0O1.html" target="_blank" rel="noopener noreferrer">黄冈新闻网 · 武穴山桐子种植基地</a></li>
+                <li><a href="https://www.spc.org.cn/online/4b5d7a64cc98ace997f3ba1bb2030526.html" target="_blank" rel="noopener noreferrer">全国标准信息平台 · T/CI 015—2023 典型大宗固体废物土壤化利用技术导则</a></li>
+              </ul>
+            </div>
+          </details>
+          <details class="detail">
+            <summary>研究论文与原始数据来源</summary>
+            <div class="detail-content">
+              <ul class="bullets">
+                <li><a href="https://www.cgsjournals.com/kczhly/article/doi/10.3969/j.issn.1000-6532.2024.02.027" target="_blank" rel="noopener noreferrer">曹阳阳等 · 宜昌某磷尾矿工艺矿物学（2024）</a></li>
+                <li><a href="https://www.sciencedirect.com/science/article/abs/pii/S1878818126001684" target="_blank" rel="noopener noreferrer">Xiao 等 · 有机改良与复合菌群促进磷石膏土壤化（2026）</a></li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12905139/" target="_blank" rel="noopener noreferrer">Safety risk analysis of high dosage phosphogypsum（Scientific Reports, 2026）</a></li>
+                <li><a href="https://doi.org/10.1016/j.jes.2026.105867" target="_blank" rel="noopener noreferrer">Wu 等 · 矿山废物转化为工程土壤的证据（JES, 2026）</a></li>
+                <li><a href="https://doi.org/10.1016/j.jece.2026.125510" target="_blank" rel="noopener noreferrer">Zhao 等 · 磷尾矿复合调理剂与酸性土壤恢复（JECE, 2026）</a></li>
+                <li><a href="https://doi.org/10.1016/j.jclepro.2026.149946" target="_blank" rel="noopener noreferrer">Yan 等 · 磷石膏中 P/F 迁移与电场处理（JCP, 2026）</a></li>
+                <li><a href="https://doi.org/10.3390/agriculture16232683" target="_blank" rel="noopener noreferrer">Wang 等 · 黄磷渣、有机肥与菌剂联合改良（Agriculture, 2026）</a></li>
+                <li><a href="https://doi.org/10.3390/microorganisms14030646" target="_blank" rel="noopener noreferrer">Hao 等 · 山桐子造林后的土壤微生物变化（Microorganisms, 2026）</a></li>
+                <li><a href="https://www.cje.net.cn/CN/Y2019/V38/I12/3723" target="_blank" rel="noopener noreferrer">商侃侃等 · 54 种木本植物对 Cu、Pb、Zn 的提取能力（2019）</a></li>
+                <li><a href="https://www.mdpi.com/2305-6304/14/4/285" target="_blank" rel="noopener noreferrer">复合有机肥—植物联合修复对尾矿基质微生物的影响（Toxics, 2026）</a></li>
+                <li><a href="https://onlinelibrary.wiley.com/doi/full/10.1111/rec.13930" target="_blank" rel="noopener noreferrer">Dhar 等 · 磷石膏复垦地的土壤改良与根际真菌（2023）</a></li>
+                <li><a href="https://zgstbckx.xml-journal.net/cn/article/doi/10.16843/j.sswc.2026246" target="_blank" rel="noopener noreferrer">郭银花等 · 三峡近坝废弃矿区植物群落与 Cd 积累（2026）</a></li>
+                <li><a href="https://sjfsci.com/cn/article/pdf/preview/10.16779/j.cnki.1003-5508.2015.02.006.pdf" target="_blank" rel="noopener noreferrer">毛叶山桐子生长特性研究（2015）</a></li>
+              </ul>
+            </div>
+          </details>
+          <p class="sources-note">
+            配方是基于公开证据、当地材料特征和既有对话文件整理的候选区间，不替代具体场地的逐批检测、风险评估、环评与主管部门审批。
+          </p>
+        </section>
+
+        <!-- 03 -->
+        <section class="note-section skills" id="skills">
+          <div class="section-head">
+            <span class="section-number">03</span>
+            <div>
+              <p class="section-kicker">Agent Skills · Windows guide</p>
+              <h2>Skills 下载并应用到 ChatGPT / Codex</h2>
+              <p>
+                Skills 把一套可重复的方法、参考资料和脚本打包给 Codex。它不是普通提示词；关键入口是技能根目录中的
+                <code>SKILL.md</code>。
+              </p>
+            </div>
+          </div>
+
+          <div class="callout">
+            <strong>先分清三个概念：</strong>
+            提示词只影响当前对话；<code>AGENTS.md</code>
+            固化项目约定；Skill 则按需加载一套完整工作流。Skill 可以包含脚本、模板、参考文档和示例。
+          </div>
+
+          <figure class="figure">
+            <div class="figure-frame">
+              <img
+                src="assets/tutorial/skills-windows-steps.svg"
+                alt="Windows 下载并应用 Skills 的四步图示：GitHub 下载 ZIP、摆正文件夹、安装目录、Codex 新对话调用"
+                width="1600"
+                height="1180"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>从下载到生效的四步总览。用户级技能跨所有项目可用。</figcaption>
+          </figure>
+
+          <h3 class="subhead">技能的标准结构</h3>
+          <div class="tree" aria-label="Agent Skill 目录结构">
+my-skill\
+├─ SKILL.md              ← 必需：YAML frontmatter + 操作说明
+├─ scripts\              ← 可选：可执行脚本
+├─ references\           ← 可选：按需读取的参考文件
+├─ assets\               ← 可选：模板与素材
+└─ LICENSE               ← 视来源而定
+          </div>
+          <p>
+            <code>SKILL.md</code> 必须放在技能文件夹的根目录，不能直接散放在
+            <code>skills\</code> 下面。文件夹名通常应与 frontmatter 中的
+            <code>name</code> 一致。
+          </p>
+
+          <h3 class="subhead">方式 A · 手动下载并安装</h3>
+          <div class="steps">
+            <article class="step">
+              <div>
+                <h3>找到真正的技能根目录</h3>
+                <p>
+                  在 GitHub 仓库中逐层查看，直到某个文件夹同时包含
+                  <code>SKILL.md</code>。该文件夹才是要安装的技能，不是整个仓库根目录。
+                </p>
+              </div>
+            </article>
+            <article class="step">
+              <div>
+                <h3>下载 ZIP</h3>
+                <p>
+                  点击绿色 <strong>Code</strong> 按钮，选择
+                  <strong>Download ZIP</strong>。下载后在 Windows 资源管理器中右键解压。
+                </p>
+              </div>
+            </article>
+            <article class="step">
+              <div>
+                <h3>复制到技能目录</h3>
+                <p>
+                  用户级安装：按 <kbd>Win + R</kbd> 打开
+                  <code>%USERPROFILE%\.agents\skills</code>，把包含
+                  <code>SKILL.md</code> 的整个文件夹放进去。
+                </p>
+                <div class="code-block">
+                  <div class="code-head">
+                    <span>用户级路径</span>
+                    <button class="copy-button" type="button" data-copy="skills-user-path">复制</button>
+                  </div>
+                  <pre><code id="skills-user-path">%USERPROFILE%\.agents\skills\&lt;skill-name&gt;\SKILL.md</code></pre>
+                </div>
+              </div>
+            </article>
+            <article class="step">
+              <div>
+                <h3>项目级安装只在当前仓库生效</h3>
+                <p>
+                  把技能文件夹放到项目根目录的 <code>.agents\skills</code>：
+                  <code>&lt;项目&gt;\.agents\skills\&lt;skill-name&gt;\SKILL.md</code>。
+                  适合团队共享、随 Git 一起版本化。
+                </p>
+              </div>
+            </article>
+            <article class="step">
+              <div>
+                <h3>检查目录是否摆正</h3>
+                <p>
+                  常见的错误是多套了一层，例如
+                  <code>my-skill\my-skill\SKILL.md</code>。把内层文件夹上移一级，最终保证
+                  <code>skills\my-skill\SKILL.md</code> 存在。
+                </p>
+                <div class="code-block">
+                  <div class="code-head">
+                    <span>PowerShell · 只读校验</span>
+                    <button class="copy-button" type="button" data-copy="skills-check">复制</button>
+                  </div>
+                  <pre><code id="skills-check">$skill = Join-Path $HOME ".agents\skills\&lt;skill-name&gt;"
+Test-Path (Join-Path $skill "SKILL.md")
+Get-Content -Raw (Join-Path $skill "SKILL.md")</code></pre>
+                </div>
+              </div>
+            </article>
+            <article class="step">
+              <div>
+                <h3>重启 Codex，并在新对话中调用</h3>
+                <p>
+                  安装后新开一轮对话。可以显式写 <code>$skill-name</code>，也可以直接描述任务，让
+                  Codex 按 frontmatter 的 description 自动匹配。
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="subhead">方式 B · 让 Codex 安装指定技能</h3>
+          <p>
+            当来源是 GitHub 仓库时，可以直接把仓库内的技能路径交给 Codex。这样它会保留下载、目录检查与后续验证步骤。
+          </p>
+          <div class="code-block">
+            <div class="code-head">
+              <span>发送给 Codex 的安装提示词</span>
+              <button class="copy-button" type="button" data-copy="skills-install-prompt">复制</button>
+            </div>
+            <pre><code id="skills-install-prompt">请使用 skill-installer 流程安装这个技能：
+https://github.com/&lt;owner&gt;/&lt;repo&gt;/tree/main/&lt;path-to-skill&gt;
+
+只安装我指定的这一个技能。安装完成后：
+1. 确认 SKILL.md 位于技能根目录；
+2. 校验必要文件是否完整；
+3. 告诉我安装路径，并提醒我在下一轮新对话中调用。</code></pre>
+          </div>
+          <div class="callout warm">
+            <p>
+              如果你使用 SkillsMP，可以按其安装提示词指定仓库，例如：
+              <code>Follow https://skillsmp.com/skill-install/prompt.md to install only the Agent Skill at &lt;GitHub URL&gt;</code>。
+              但无论通过哪个入口，最终都要回到本机目录与
+              <code>SKILL.md</code> 验证。
+            </p>
+          </div>
+
+          <h3 class="subhead">怎样正确调用 Skill</h3>
+          <div class="route-grid">
+            <article class="route-card recommended">
+              <h3>显式调用</h3>
+              <p>
+                输入 <code>$skill-name</code>，再接任务描述。适合你已经确定该技能，且希望本轮一定加载它。
+              </p>
+            </article>
+            <article class="route-card">
+              <h3>自动匹配</h3>
+              <p>
+                直接描述任务。Codex 会把请求与技能描述比对，命中后读取完整
+                <code>SKILL.md</code> 和相关资源。
+              </p>
+            </article>
+          </div>
+          <div class="code-block">
+            <div class="code-head">
+              <span>调用示例</span>
+              <button class="copy-button" type="button" data-copy="skills-use-prompt">复制</button>
+            </div>
+            <pre><code id="skills-use-prompt">使用 $qiaomu-mondo-poster-design 制作一张 3:4 阅读海报：
+小王子主题，童话治愈氛围，梦幻暖色插画，
+标题文字区域清晰，简洁高级。</code></pre>
+          </div>
+
+          <h3 class="subhead">技能不生效时</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>现象</th><th>原因</th><th>处理</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>输入 <code>$name</code> 没有匹配</td><td>名称与目录/frontmatter 不一致</td><td>核对文件夹名、<code>name</code> 字段与调用名。</td></tr>
+                <tr><td>Codex 完全看不到技能</td><td>多套一层目录，或放错技能根目录</td><td>保证 <code>skills\name\SKILL.md</code> 存在。</td></tr>
+                <tr><td>旧对话不起作用</td><td>技能目录在会话开始后才建立</td><td>完全重启 Codex，并新开对话。</td></tr>
+                <tr><td>技能被读取但脚本失败</td><td>Python/Node 依赖或外部 API 未配置</td><td>阅读技能 README 和 SKILL.md 的依赖说明；只安装可信脚本。</td></tr>
+                <tr><td>项目技能不出现</td><td>当前工作目录不在该项目内</td><td>从项目根目录打开 Codex，或改用用户级技能。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="callout danger">
+            <strong>安装前先审查。</strong>
+            Skill 可以携带脚本与参考资料。只从可信来源安装；查看
+            <code>SKILL.md</code>、<code>scripts\</code> 和许可证。不要为了运行未知技能而关闭系统安全保护。
+          </aside>
+
+          <h3 class="subhead">官方与参考入口</h3>
+          <div class="source-grid">
+            <a class="source-card" href="https://developers.openai.com/codex/skills" target="_blank" rel="noopener noreferrer">
+              <strong>OpenAI Codex · Skills 文档</strong>
+              <span>技能发现、作用范围与调用方式</span>
+            </a>
+            <a class="source-card" href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">
+              <strong>Agent Skills Specification</strong>
+              <span>SKILL.md、frontmatter 与可选目录规范</span>
+            </a>
+            <a class="source-card" href="https://github.com/openai/skills" target="_blank" rel="noopener noreferrer">
+              <strong>openai/skills</strong>
+              <span>官方公开技能仓库与示例</span>
+            </a>
+            <a class="source-card" href="https://github.com/joeseesun/qiaomu-mondo-poster-design/tree/master" target="_blank" rel="noopener noreferrer">
+              <strong>本笔记使用的海报 Skill</strong>
+              <span>qiaomu-mondo-poster-design 的完整目录与示例</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 04 -->
+        <section class="note-section posters" id="posters">
+          <div class="section-head">
+            <span class="section-number">04</span>
+            <div>
+              <p class="section-kicker">Design comparison · The Little Prince</p>
+              <h2>使用技能与不使用技能的小王子海报</h2>
+              <p>
+                同一主题、同一 3:4 比例，两种制作路径：一套先应用海报技能的设计约束，一套让直接生成流程自由发挥。
+              </p>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <p>
+              使用这个技能帮我生成一张海报：3:4 比例，小王子主题阅读海报，童话治愈氛围，梦幻暖色插画，标题文字区域清晰，简洁高级。
+            </p>
+          </div>
+          <div class="prompt-card">
+            <p>
+              不是用任何技能，帮我生成一张海报：3:4 比例，小王子主题阅读海报，童话治愈氛围，梦幻暖色插画，标题文字区域清晰，简洁高级。
+            </p>
+          </div>
+
+          <div class="poster-grid">
+            <article class="poster-card">
+              <div class="poster-badge">
+                <strong>版本 A · 使用技能</strong>
+                <span>1200 × 1600</span>
+              </div>
+              <button
+                class="poster-image-button"
+                type="button"
+                data-lightbox="assets/posters/little-prince-with-skill.png"
+                aria-label="放大查看使用技能制作的小王子海报"
+              >
+                <img
+                  src="assets/posters/little-prince-with-skill.webp"
+                  alt="版本 A：使用 qiaomu-mondo-poster-design 技能制作的小王子阅读海报，暖色童话、标题区清晰、图形化插画"
+                  width="1000"
+                  height="1333"
+                  loading="lazy"
+                />
+              </button>
+              <div class="poster-card-body">
+                <p>使用 <code>qiaomu-mondo-poster-design</code> 的负空间、限量配色与文字层级规则制作；采用矢量设计流程。</p>
+                <a href="assets/posters/little-prince-with-skill.png" download>下载高清 PNG</a> ·
+                <a href="assets/posters/little-prince-with-skill.svg" download>下载 SVG 源文件</a>
+              </div>
+            </article>
+
+            <article class="poster-card">
+              <div class="poster-badge">
+                <strong>版本 B · 不使用技能</strong>
+                <span>1536 × 2048</span>
+              </div>
+              <button
+                class="poster-image-button"
+                type="button"
+                data-lightbox="assets/posters/little-prince-without-skill.png"
+                aria-label="放大查看不使用技能制作的小王子海报"
+              >
+                <img
+                  src="assets/posters/little-prince-without-skill.webp"
+                  alt="版本 B：未使用技能直接制作的小王子阅读海报，小王子读书、玫瑰狐狸与柔和星光氛围"
+                  width="1000"
+                  height="1333"
+                  loading="lazy"
+                />
+              </button>
+              <div class="poster-card-body">
+                <p>把完整需求直接交给不带技能的自由生成流程；人物读书动作、柔和渐变与故事氛围更突出，但额外文案与构图可控性较低。</p>
+                <a href="assets/posters/little-prince-without-skill.png" download>下载高清 PNG</a>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="subhead">两版的核心区别</h3>
+          <p class="poster-intro">
+            技能最核心的价值是提供“设计约束”，让模型从自由发挥转向按规范交付；它不直接提高绘画模型本身的水平。
+          </p>
+
+          <div class="compare-list">
+            <article class="compare-column">
+              <h3>版本 A · 使用技能</h3>
+              <ul>
+                <li><strong>设计逻辑：</strong>先定主题符号、构图、配色与文字层级，再制作画面。</li>
+                <li><strong>视觉结构：</strong>标题区与插画区明确分隔，采用画廊海报式版式。</li>
+                <li><strong>主题表达：</strong>太阳、玫瑰、狐狸与小王子形成象征性叙事，留白较多。</li>
+                <li><strong>文字控制：</strong>中文标题、英文副标题与作者信息位置固定，清晰准确。</li>
+                <li><strong>配色控制：</strong>暖燕麦、蜂蜜金、珊瑚红、深可可等有限色系，统一度较高。</li>
+                <li><strong>插画细节：</strong>造型更平面、节制、图形化，接近丝网版画与现代编辑设计。</li>
+                <li><strong>可预测性：</strong>很高，适合系列海报、品牌视觉与反复迭代。</li>
+                <li><strong>情绪偏向：</strong>简洁、安静、展览感。</li>
+              </ul>
+            </article>
+            <article class="compare-column">
+              <h3>版本 B · 不使用技能</h3>
+              <ul>
+                <li><strong>设计逻辑：</strong>直接把整段需求交给自由生成流程，由模型综合理解。</li>
+                <li><strong>视觉结构：</strong>标题与插画融合在同一页面，更像完整封面或杂志内页。</li>
+                <li><strong>主题表达：</strong>小王子正在读书，直接表现“阅读”，故事感与情绪感染力更强。</li>
+                <li><strong>文字控制：</strong>主动增加“星光阅读季”等文案，表达更丰富，但内容不可控。</li>
+                <li><strong>配色控制：</strong>渐变更柔和细腻，暖色氛围自然，但色彩与元素更丰富。</li>
+                <li><strong>插画细节：</strong>人物、书本、玫瑰和狐狸造型完整，有更多曲线、光影与装饰。</li>
+                <li><strong>可预测性：</strong>较低，每次生成可能出现不同文案、构图和额外元素。</li>
+                <li><strong>情绪偏向：</strong>童话、治愈、故事感更强。</li>
+              </ul>
+            </article>
+          </div>
+
+          <h3 class="subhead">逐维度对照列表</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>对比维度</th><th>版本 A · 使用技能</th><th>版本 B · 不使用技能</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>设计逻辑</td><td>先定符号、构图、配色和文字层级</td><td>整段需求交给生成模型自由理解</td></tr>
+                <tr><td>版式</td><td>标题区与插画区明确分隔</td><td>标题与插画融合，更像书封或杂志页</td></tr>
+                <tr><td>主题表达</td><td>用配角与符号叙事，留白多</td><td>直接表现王子读书，故事感强</td></tr>
+                <tr><td>文字</td><td>标题、副标题、作者位置固定清晰</td><td>自动添加更多文案，但不可控</td></tr>
+                <tr><td>配色</td><td>有限色系，统一、克制</td><td>柔和渐变，层次更多</td></tr>
+                <tr><td>插画</td><td>平面、节制、图形化</td><td>曲线、光影和装饰更完整</td></tr>
+                <tr><td>留白</td><td>有目的留白，标题突出</td><td>画面更饱满，信息量更大</td></tr>
+                <tr><td>阅读主题</td><td>依靠标题与象征配角表达</td><td>依靠读书动作与星光文案直接强化</td></tr>
+                <tr><td>可预测性</td><td>很高，适合系列与品牌迭代</td><td>较低，每次可能不同</td></tr>
+                <tr><td>最佳用途</td><td>展览、品牌、系列化海报</td><td>单张童话、治愈类内容封面</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout warm">
+            <strong>需要说明的变量：</strong>
+            这次版本 A 由海报技能规范驱动、采用矢量设计流程；版本 B 是直接生成流程。因此差异同时包含“是否使用技能”和“矢量制作与图像生成”两个变量，不能全部归因于技能。
+          </div>
+
+          <h3 class="subhead">选择题，而不是单选题</h3>
+          <ul class="check-list">
+            <li>重视阅读主题的直观表达、情绪感染力和童话插画感：版本 B 更合适。</li>
+            <li>重视标题清晰、版式统一、颜色克制、可控迭代和系列化设计：版本 A 更合适。</li>
+            <li>如果用于品牌或系列输出，保留版本 A 的约束；若要单张高情绪封面，可吸收版本 B 的阅读动作与光影。</li>
+          </ul>
+        </section>
+
+        <!-- 05 -->
+        <section class="note-section meta" id="meta">
+          <div class="section-head">
+            <span class="section-number">05</span>
+            <div>
+              <p class="section-kicker">Meta note · This deployment conversation</p>
+              <h2>本次对话：把五个主题整理成一份网站</h2>
+              <p>
+                第五节记录当前这次“整理 AI 应用笔记并部署 GitHub”的对话。只保留可公开的提示词、关键决策和产出，不公开密钥、隐藏推理或原始工具日志。
+              </p>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <p>
+              现在，我需要把我这整个项目里的所有对话都整理成人工智能应用笔记，部署到我的
+              GitHub 上。包括：DeepSeek 模型接入教程、湖北磷石膏人工土壤生态修复、Skills
+              下载与应用、使用技能与不使用技能的两版小王子海报对比，以及本次网站部署对话。四条主笔记与部署记录并为一个笔记。
+            </p>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-item">
+              <time>2026-12-07</time>
+              <div class="timeline-content">
+                <h3>需求拆解</h3>
+                <p>
+                  把原有对话分成四个内容板块，并将本次部署对话补为第五板块；同时保留原提示词、文件名、版本与来源链接。
+                </p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <time>素材核对</time>
+              <div class="timeline-content">
+                <h3>聊天记录与文件复原</h3>
+                <p>
+                  定位 Skills 安装、海报生成、两版海报比较和湖北磷石膏研究对话；复制两张海报、两份 DOCX 与技术路线图。
+                </p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <time>补写教程</time>
+              <div class="timeline-content">
+                <h3>DeepSeek 与 Skills</h3>
+                <p>
+                  因原项目没有完整教程对话，按 Windows 系统重新编写，并用官方文档核对 Responses API、配置字段、技能目录与作用范围。
+                </p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <time>视觉设计</time>
+              <div class="timeline-content">
+                <h3>统一叙事与海报主题</h3>
+                <p>
+                  主站使用暖纸、深蓝与金色；第四板块扩展为小王子海报的星空、玫瑰、狐狸与蜂蜜金色调，同时保留整体阅读感。
+                </p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <time>交付</time>
+              <div class="timeline-content">
+                <h3>本地验证与 GitHub Pages</h3>
+                <p>
+                  检查链接、响应式布局、图片尺寸与页面渲染；建立 Git 仓库并发布静态网站。实际仓库地址会在部署完成后写入首页与
+                  README。
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="subhead">这次对话里形成的编辑原则</h3>
+          <div class="decision-grid">
+            <article class="decision">
+              <b>Original context</b>
+              <p>保留原始提示词与关键答案，不把研究结论改写成脱离来源的宣传文案。</p>
+            </article>
+            <article class="decision">
+              <b>Visual evidence</b>
+              <p>两版海报直接展示原图并标记版本、尺寸与制作路径，差异列表与图并列阅读。</p>
+            </article>
+            <article class="decision">
+              <b>Safe publishing</b>
+              <p>隐去 API Key、个人路径细节与隐藏推理，只公开复现问题所需的信息。</p>
+            </article>
+          </div>
+
+          <h3 class="subhead">网站采用的五行结构</h3>
+          <div class="tree" aria-label="网站结构">
+AI 应用笔记\
+├─ index.html                  ← 五个板块的单页笔记
+├─ styles.css                  ← 暖纸、星空海报与响应式样式
+├─ script.js                   ← 目录高亮、复制、海报放大
+├─ assets\
+│  ├─ tutorial\               ← DeepSeek / Skills Windows 图示
+│  ├─ research\               ← 技术路线图
+│  ├─ posters\                ← 两版海报原图与缩略图
+│  └─ downloads\              ← 两份研究 DOCX
+├─ .nojekyll                  ← GitHub Pages 静态资源
+└─ README.md                  ← 本地预览与发布说明
+          </div>
+
+          <aside class="callout">
+            <strong>发布方式：</strong>
+            仓库推送到 GitHub 后，在 Settings → Pages 中选择
+            <code>Deploy from a branch</code>，分支选 <code>main</code>，目录选
+            <code>/ (root)</code>。`.nojekyll` 会让静态资源按原样发布。
+          </aside>
+
+          <h3 class="subhead">本次对话的解决清单</h3>
+          <ul class="check-list">
+            <li>DeepSeek 教程补齐 Windows 图示、官方安装器、手动配置、验证与故障排查。</li>
+            <li>磷石膏板块保留两份答案文件，并提炼区域差异、配方、实验设计、风险门槛和来源。</li>
+            <li>Skills 板块补齐手动下载、项目级/用户级目录、显式调用与自动匹配。</li>
+            <li>海报板块清晰展示版本 A / B，逐项列出区别，并说明不可忽略的流程变量。</li>
+            <li>本页作为第 5 个板块，记录本次部署对话从需求到发布的过程。</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>人工智能应用笔记 · 由真实对话、可核验来源与可下载原文件共同构成。</p>
+        <p>整理日期 2026-12-07 · 资料与界面可能随版本更新</p>
+      </div>
+    </footer>
+
+    <a class="back-to-top" href="#top" aria-label="回到顶部">↑</a>
+
+    <dialog class="lightbox" id="poster-lightbox" aria-label="海报大图">
+      <div class="lightbox-inner">
+        <button class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+        <img src="assets/posters/little-prince-with-skill.webp" alt="海报大图预览" />
+      </div>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
