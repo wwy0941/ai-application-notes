@@ -2,6 +2,9 @@
 
 一份由真实对话、研究文件与海报成品整理而成的单页笔记，包含五个板块：
 
+- 线上网站：https://wwy0941.github.io/ai-application-notes/
+- GitHub 仓库：https://github.com/wwy0941/ai-application-notes
+
 1. 在 Windows 中将 DeepSeek 模型 API 接入 ChatGPT / Codex
 2. 湖北磷石膏人工土壤生态修复计划
 3. 下载、安装与应用 Codex Skills
