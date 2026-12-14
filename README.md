@@ -1,6 +1,6 @@
 # 人工智能应用笔记
 
-一份由真实对话、研究文件与海报成品整理而成的单页笔记，包含五个板块：
+一份由真实对话、研究文件、科研图稿与海报成品整理而成的单页笔记，包含六个板块：
 
 - 线上网站：https://wwy0941.github.io/ai-application-notes/
 - GitHub 仓库：https://github.com/wwy0941/ai-application-notes
@@ -10,6 +10,7 @@
 3. 下载、安装与应用 Codex Skills
 4. 使用技能与不使用技能的小王子阅读海报对比
 5. 本次“整理并部署 GitHub”的对话记录
+6. 创建科研数据可视化技能并应用：科研图稿 Skill、中国降水图与武穴环境证据图
 
 ## 本地预览
 
@@ -49,6 +50,7 @@ http://localhost:8000
 │  ├─ tutorial/
 │  ├─ research/
 │  ├─ posters/
+│  ├─ evidence/
 │  └─ downloads/
 ├─ .nojekyll
 └─ README.md
@@ -59,6 +61,7 @@ http://localhost:8000
 - DeepSeek 与 Skills 教程按 Windows 场景补写，配置字段与入口以官方文档为基准。
 - 磷石膏板块保留两份原始 DOCX，网页提供结构化的研究摘要与来源列表。
 - 海报板块展示版本 A（使用技能）与版本 B（不使用技能）的高清原图，并明确标记尺寸、制作路径和差异。
+- 第六部分记录整个科研制图工作区：自建 Skill、2025 年省级降水图、武穴四类环境证据图及可下载数据包。
 - 发布内容不包含 API Key、隐藏推理或原始工具日志。
 
 ## 主要来源

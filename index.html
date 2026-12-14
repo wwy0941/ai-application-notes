@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="一份由真实对话整理的人工智能应用笔记：DeepSeek 接入 Codex、湖北磷石膏生态修复、Skills 安装、小王子阅读海报对比，以及网站部署记录。"
+      content="一份由真实对话整理的人工智能应用笔记：DeepSeek 接入 Codex、湖北磷石膏生态修复、Skills 安装、小王子阅读海报对比、科研图稿工作流与网站部署记录。"
     />
     <meta name="theme-color" content="#17283b" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="人工智能应用笔记 · 从对话到可复用工作流" />
     <meta
       property="og:description"
-      content="五个真实实践：模型接入、研究计划、Skills、海报设计与网站部署。"
+      content="六个真实实践：模型接入、研究计划、Skills、海报设计、科研图稿与网站部署。"
     />
     <meta property="og:image" content="assets/posters/little-prince-with-skill.webp" />
     <meta property="og:url" content="https://wwy0941.github.io/ai-application-notes/" />
@@ -26,9 +26,9 @@
         "@type": "Article",
         "headline": "人工智能应用笔记：从对话到可复用工作流",
         "datePublished": "2026-12-07",
-        "dateModified": "2026-12-07",
+        "dateModified": "2026-12-14",
         "inLanguage": "zh-CN",
-        "about": ["DeepSeek", "OpenAI Codex", "Agent Skills", "磷石膏土壤化", "生态修复"]
+        "about": ["DeepSeek", "OpenAI Codex", "Agent Skills", "磷石膏土壤化", "生态修复", "科研图稿", "数据可视化"]
       }
     </script>
   </head>
@@ -74,6 +74,7 @@
           <a href="#skills">03 Skills</a>
           <a href="#posters">04 海报</a>
           <a href="#meta">05 部署</a>
+          <a href="#workflow">06 可视化技能</a>
         </nav>
       </div>
     </header>
@@ -81,16 +82,16 @@
     <div id="top"></div>
     <header class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Vol. 01 · 2026.12.07</p>
+        <p class="eyebrow">Vol. 01 · 2026.12.14</p>
         <h1>把对话，沉淀成<br /><em>可复用的方法</em></h1>
         <p class="hero-lead">
-          五个真实实践：让 DeepSeek 进入 Codex，让研究计划形成证据链，让 Skills
-          变成稳定工作流，也让两版小王子海报的差异变得清楚可见。
+          六个真实实践：让 DeepSeek 进入 Codex，让研究计划形成证据链，让 Skills
+          变成稳定工作流，也让海报、科研图和网站部署都留下可核验的产出。
         </p>
         <div class="hero-meta" aria-label="笔记概览">
-          <span class="hero-pill"><strong>5</strong> 个主题板块</span>
+          <span class="hero-pill"><strong>6</strong> 个主题板块</span>
           <span class="hero-pill"><strong>2</strong> 份研究文件</span>
-          <span class="hero-pill"><strong>2</strong> 版海报对比</span>
+          <span class="hero-pill"><strong>3</strong> 组科研图</span>
           <span class="hero-pill">Windows 教程</span>
         </div>
       </div>
@@ -109,6 +110,7 @@
           <li><a href="#skills"><span class="num">03</span><span>Skills 下载与应用</span></a></li>
           <li><a href="#posters"><span class="num">04</span><span>小王子海报双版本</span></a></li>
           <li><a href="#meta"><span class="num">05</span><span>本次部署对话记录</span></a></li>
+          <li><a href="#workflow"><span class="num">06</span><span>创建科研数据可视化技能并应用</span></a></li>
         </ol>
       </aside>
 
@@ -1190,13 +1192,304 @@ AI 应用笔记\
             <li>本页作为第 5 个板块，记录本次部署对话从需求到发布的过程。</li>
           </ul>
         </section>
+
+        <!-- 06 -->
+        <section class="note-section evidence" id="workflow">
+          <div class="section-head">
+            <span class="section-number">06</span>
+            <div>
+              <p class="section-kicker">Research workspace · Skills, maps and evidence</p>
+              <h2>创建科研数据可视化技能并应用</h2>
+              <p>
+                第六部分记录 2026-12-14 这一整个工作区的连续对话：从自建科研图稿
+                Skill，到 2025 年中国省级降水图，再到武穴磷石膏土壤化的环境证据整理，最后把本部分发布到
+                GitHub。只保留提示词、关键判断、数据边界与可公开产出。
+              </p>
+            </div>
+          </div>
+
+          <aside class="callout warm">
+            <strong>这次工作区的主线：</strong>
+            先让 Codex 学会“怎样不乱画”，再用官方数据完成一张省级降水地图，最后把同一套证据约束用于武穴磷石膏土壤化研究，明确区分公开实测、代理指标与缺失数据。
+          </aside>
+
+          <h3 class="subhead">本工作区的原始任务</h3>
+          <div class="prompt-card">
+            <p>
+              创建一个可以跟据提供的数据或信息画图的技能，要能画各种顶刊里的模型图那种的图，例如各省份的降水有颜色深浅的梯度图、立体饼图、辐射图、丰度图等；但注意，数据和信息必须严格遵守提供的，不要乱编。
+            </p>
+          </div>
+          <div class="prompt-card">
+            <p>
+              根据 2025 年各省降水的官方数据，自行搜索权威资料，绘制中国 2025 年度各省份降水量图；色块深浅代表降水量由高到低，要有规范图例，并适合科研期刊发表。
+            </p>
+          </div>
+          <div class="prompt-card">
+            <p>
+              我的研究方向是湖北武穴磷石膏就地土壤化。在基础上，需要收集当地 2020
+              至今已有的土壤理化性质、土壤积温、土壤微生物丰度、降水量情况，自行搜集权威官方信息，不要使用自营媒体，并用合适的图或模型进行可视化。
+            </p>
+          </div>
+          <div class="prompt-card">
+            <p>要这样的图。指的是这一整个工作区（对话记录）。</p>
+          </div>
+
+          <h3 class="subhead">一、创建科研图稿 Skill</h3>
+          <div class="decision-grid">
+            <article class="decision">
+              <b>先有数据契约</b>
+              <p>数值、单位、类别、时间、误差、边界和模型关系必须来自提供材料；缺失值不能默认为零或被改写。</p>
+            </article>
+            <article class="decision">
+              <b>再选图型</b>
+              <p>先考虑位置与长度；面积、体积、角度、3D 透视和弧形编码只在确有要求且不误导时使用。</p>
+            </article>
+            <article class="decision">
+              <b>最后才谈风格</b>
+              <p>颜色、字体、矢量导出和版式都服从数据与阅读任务，而不是为了“像顶刊”制造装饰。</p>
+            </article>
+          </div>
+
+          <details class="detail">
+            <summary>research-figure-studio 的结构与硬约束</summary>
+            <div class="detail-content">
+              <div class="tree" aria-label="科研图稿技能结构">
+research-figure-studio\
+├─ SKILL.md
+├─ references\
+│  ├─ data-integrity.md
+│  ├─ chart-grammar.md
+│  ├─ geospatial-figures.md
+│  ├─ advanced-and-model-figures.md
+│  ├─ publication-style.md
+│  └─ renderer-schema.md
+└─ scripts\
+   ├─ audit_data.py
+   ├─ figure_manifest.py
+   ├─ publication_style.py
+   └─ render_publication.py
+              </div>
+              <ul class="bullets">
+                <li>输入文件记录 SHA-256；字段必须映射到图形元素或已声明的确定性计算。</li>
+                <li>报告缺失值、重复键、范围、空间连接与未匹配记录；不能模糊匹配省份、物种或样点。</li>
+                <li>雷达图不能把缺失轴画成零；3D 饼图必须确认部分之和确有整体意义，并显示原始值与百分比。</li>
+                <li>模型或机理图只能使用提供的组件和关系；没有机制证据时不能自行补一条通路。</li>
+              </ul>
+            </div>
+          </details>
+
+          <h3 class="subhead">二、绘制 2025 年中国省级降水图</h3>
+          <p class="lead">
+            数据锁定为水利部《中国水资源公报 2025》表 2“2025 年省级行政区降水量”。录入 31
+            个大陆省级行政单元，并将 31 个数值与公报 PDF 重新逐项比对。
+          </p>
+          <div class="metric-grid">
+            <div class="metric"><strong>31 / 31</strong><span>公报省级数值与 CSV 逐项一致</span></div>
+            <div class="metric"><strong>137.7 mm</strong><span>最低值：新疆</span></div>
+            <div class="metric"><strong>2184.4 mm</strong><span>最高值：海南</span></div>
+            <div class="metric"><strong>683.4 mm</strong><span>全国平均值，仅作注记，不填补省份</span></div>
+          </div>
+
+          <div class="callout">
+            <strong>版式按参考图调整：</strong>
+            浅蓝底、蓝色连续顺序色阶、省级名称直接标注、水平色标、南海诸岛插图和清晰来源注。台湾、香港、澳门不在公报表
+            2 中，因此以灰色显示为“公报未列”，没有估算或用其他年份替代。
+          </div>
+
+          <figure class="evidence-figure">
+            <button
+              class="poster-image-button"
+              type="button"
+              data-lightbox="assets/evidence/china-2025-provincial-precipitation.png"
+              aria-label="放大查看 2025 年中国省级行政区年降水量图"
+            >
+              <img
+                src="assets/evidence/china-2025-provincial-precipitation.webp"
+                alt="2025 年中国省级行政区年降水量填色地图，使用连续蓝色色阶、省级标签、南海诸岛插图与数据来源说明"
+                width="1800"
+                height="2081"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>
+              2025 年中国省级年降水深度。数据：水利部《中国水资源公报
+              2025》表 2；边界：天地图体系国家标准矢量数据，CGCS2000。
+            </figcaption>
+          </figure>
+
+          <div class="download-grid">
+            <a class="download-card" href="assets/evidence/china-2025-provincial-precipitation.pdf" download>
+              <span class="file-icon">PDF</span>
+              <span><strong>降水图 · 矢量 PDF</strong><span>适合插入论文、报告或继续排版</span></span>
+            </a>
+            <a class="download-card" href="assets/evidence/china-2025-provincial-precipitation.svg" download>
+              <span class="file-icon">SVG</span>
+              <span><strong>降水图 · 可编辑 SVG</strong><span>保留文本与矢量图形</span></span>
+            </a>
+          </div>
+
+          <h3 class="subhead">三、武穴磷石膏土壤化：四类环境证据</h3>
+          <p class="lead">
+            检索后发现：武穴市政府已经公开再生土壤实验与中试的项目信息，但没有公开
+            2020—2026 年磷石膏示范点的连续成套监测值。因此，这次没有把本地农田基准、控制试验响应或空气温度积温伪装成示范点长期监测。
+          </p>
+          <div class="metric-grid">
+            <div class="metric"><strong>2020–2024</strong><span>年降水量有官方年值；2025 保留缺失</span></div>
+            <div class="metric"><strong>2 个剖面</strong><span>本地土壤理化基准来自不同田块</span></div>
+            <div class="metric"><strong>3 次土温</strong><span>2019 年 0–5 cm 实测，不外推全年积分</span></div>
+            <div class="metric"><strong>PLFA 代理</strong><span>微生物丰度响应区间，不是绝对细胞数</span></div>
+          </div>
+
+          <figure class="evidence-figure">
+            <button
+              class="poster-image-button"
+              type="button"
+              data-lightbox="assets/evidence/wuxue-environment-evidence.png"
+              aria-label="放大查看湖北武穴土壤环境证据汇总图"
+            >
+              <img
+                src="assets/evidence/wuxue-environment-evidence.webp"
+                alt="湖北武穴四联证据图：年降水量、土壤理化基准、土壤温度和积温、微生物 PLFA 响应"
+                width="2000"
+                height="1522"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>
+              四联证据图：官方年降水、两个本地土壤剖面、三次实测土温与两季积温、武穴长期试验的
+              PLFA 响应区间。缺失项没有插补。
+            </figcaption>
+          </figure>
+
+          <figure class="evidence-figure">
+            <button
+              class="poster-image-button"
+              type="button"
+              data-lightbox="assets/evidence/wuxue-data-availability.png"
+              aria-label="放大查看武穴四类环境数据可获得性矩阵"
+            >
+              <img
+                src="assets/evidence/wuxue-data-availability.webp"
+                alt="数据可获得性矩阵，区分连续官方数据、本地同行评议数据、代理指标和磷石膏示范点实测缺失"
+                width="1800"
+                height="957"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>
+              可获得性矩阵。它回答的不是“能不能拟合一条曲线”，而是哪些数值确实存在、哪些只有代理指标、哪些应当去补采样。
+            </figcaption>
+          </figure>
+
+          <aside class="callout danger">
+            <strong>没有补造的四类空白：</strong>
+            截至检索日未找到可核验的 2025 年武穴官方年降水值；没有连续年度土壤温度序列；没有磷石膏示范点绝对微生物丰度；没有该示范点
+            2020—2026 年公开的连续理化监测表。图中全部保留为空缺或明确代理。
+          </aside>
+
+          <div class="download-grid">
+            <a class="download-card" href="assets/evidence/wuxue-environment-evidence.pdf" download>
+              <span class="file-icon">PDF</span>
+              <span><strong>武穴环境证据图 · PDF</strong><span>四联科研图与缺失边界</span></span>
+            </a>
+            <a class="download-card" href="assets/evidence/wuxue-data-availability.pdf" download>
+              <span class="file-icon">PDF</span>
+              <span><strong>数据可获得性矩阵 · PDF</strong><span>官方、本地研究、代理与缺口</span></span>
+            </a>
+            <a class="download-card" href="assets/evidence/wuxue-evidence-data.zip" download>
+              <span class="file-icon">ZIP</span>
+              <span><strong>武穴数据包</strong><span>CSV、来源说明、清单与审计记录</span></span>
+            </a>
+            <a class="download-card" href="assets/evidence/wuxue-sources.md" download>
+              <span class="file-icon">MD</span>
+              <span><strong>武穴来源与口径说明</strong><span>逐项记录公报页码、论文 DOI 与缺口</span></span>
+            </a>
+          </div>
+
+          <h3 class="subhead">这次工作区形成的判断</h3>
+          <div class="timeline">
+            <article class="timeline-item">
+              <time>先做能力</time>
+              <div class="timeline-content">
+                <h3>把“不乱编”写进工作流</h3>
+                <p>
+                  先建立可执行声明、数据审计与渲染器，再讨论图形选择。视觉质量不能替代来源追踪。
+                </p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <time>再做地图</time>
+              <div class="timeline-content">
+                <h3>一次官方数据与一次版式重做</h3>
+                <p>
+                  首版先验证 31 个数值、省界连接和缺失类别；参考图到来后只改变视觉表达，不改动官方数值。
+                </p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <time>扩展到研究</time>
+              <div class="timeline-content">
+                <h3>从“能不能画”转向“有没有证据”</h3>
+                <p>
+                  武穴项目最重要的产出不是强行填满四张图，而是把降水量、本地土壤基准、热量条件和微生物代理指标放到正确的证据层级。
+                </p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <time>本次部署</time>
+              <div class="timeline-content">
+                <h3>把工作区记录为第六部分</h3>
+                <p>
+                  本部分采用用户给这次聊天的名称“<strong>创建科研数据可视化技能并应用</strong>”，连同图表、数据包和限制说明一起发布到
+                  GitHub Pages。
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="subhead">本工作区的主要来源</h3>
+          <div class="source-grid">
+            <a class="source-card" href="https://www.mwr.gov.cn/sj/tjgb/szygb/202606/t20260629_2131924.html" target="_blank" rel="noopener noreferrer">
+              <strong>水利部 ·《2025 年中国水资源公报》</strong>
+              <span>全国与 31 个大陆省级行政区年降水量</span>
+            </a>
+            <a class="source-card" href="https://geojson.cn/data/file/Tiandi_China" target="_blank" rel="noopener noreferrer">
+              <strong>天地图标准矢量数据说明</strong>
+              <span>CGCS2000、2025 版省级几何与审图号信息</span>
+            </a>
+            <a class="source-card" href="https://www.wuxue.gov.cn/zwgk/public/6636607/1795051.html" target="_blank" rel="noopener noreferrer">
+              <strong>武穴市人民政府 · 再生土壤项目答复</strong>
+              <span>5 亩实验田、300 亩中试与公开信息边界</span>
+            </a>
+            <a class="source-card" href="https://slj.hg.gov.cn/bsfw/cxfw/1286897.html" target="_blank" rel="noopener noreferrer">
+              <strong>黄冈市水利和湖泊局 · 水资源公报</strong>
+              <span>2020—2023 年武穴年降水量的区县评估序列</span>
+            </a>
+            <a class="source-card" href="https://doi.org/10.14088/j.cnki.issn0439-8114.2021.16.005" target="_blank" rel="noopener noreferrer">
+              <strong>湖北农业科学 · 武穴山药田试验</strong>
+              <span>耕层理化基准与 0–5 cm 土壤温度</span>
+            </a>
+            <a class="source-card" href="https://www.sciengine.com/AAS/doi/10.3724/SP.J.1006.2025.44150" target="_blank" rel="noopener noreferrer">
+              <strong>作物学报 · 武穴定位田</strong>
+              <span>2022/23 土壤剖面与 2022—2024 作物季积温</span>
+            </a>
+            <a class="source-card" href="https://doi.org/10.1016/j.apsoil.2024.105848" target="_blank" rel="noopener noreferrer">
+              <strong>Applied Soil Ecology · 武穴长期试验</strong>
+              <span>保护性耕作下总 PLFA 响应区间</span>
+            </a>
+            <a class="source-card" href="https://doi.org/10.11674/zwyf.2024110" target="_blank" rel="noopener noreferrer">
+              <strong>植物营养与肥料学报 · 武穴根际微生物</strong>
+              <span>16S/ITS 群落结构与真菌 Shannon 响应</span>
+            </a>
+          </div>
+        </section>
       </main>
     </div>
 
     <footer class="site-footer">
       <div class="footer-inner">
         <p>人工智能应用笔记 · 由真实对话、可核验来源与可下载原文件共同构成。</p>
-        <p>整理日期 2026-12-07 · <a href="https://github.com/wwy0941/ai-application-notes" target="_blank" rel="noopener noreferrer">GitHub 仓库</a> · 资料与界面可能随版本更新</p>
+        <p>首次整理 2026-12-07 · 最近更新 2026-12-14 · <a href="https://github.com/wwy0941/ai-application-notes" target="_blank" rel="noopener noreferrer">GitHub 仓库</a> · 资料与界面可能随版本更新</p>
       </div>
     </footer>
 

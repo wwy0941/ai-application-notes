@@ -537,6 +537,10 @@ a {
   --section-accent: #7c5661;
 }
 
+.note-section.evidence {
+  --section-accent: #2f8391;
+}
+
 .section-head {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -1305,6 +1309,38 @@ tbody tr:hover td {
 .poster-card-body a {
   color: #8c4b43;
   font-size: 12px;
+}
+
+.evidence-figure {
+  margin: 30px 0;
+  padding: 14px;
+  background: #f3f8f8;
+  border: 1px solid #d4e4e6;
+  border-radius: 22px;
+  box-shadow: 0 16px 42px rgba(35, 73, 84, 0.09);
+}
+
+.evidence-figure .poster-image-button {
+  padding: 0;
+  background: transparent;
+  border-radius: 15px;
+}
+
+.evidence-figure .poster-image-button img {
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(31, 72, 83, 0.12);
+}
+
+.evidence-figure figcaption {
+  margin: 13px 6px 3px;
+  color: #526b74;
+  font-size: 12px;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.evidence .download-card {
+  background: linear-gradient(145deg, #fff, #f5fafb);
 }
 
 .compare-list {
